@@ -1,0 +1,8 @@
+---
+import pages from '../data/pages.json';
+import InteriorPage from '../components/InteriorPage.astro';
+import CourseRedirect from '../components/CourseRedirect.astro';
+export function getStaticPaths(){return pages.filter(p=>p.slug!=='404').map(page=>({params:{slug:page.slug},props:{page}}));}
+const {page}=Astro.props;
+---
+{page.slug.startsWith('curso-')?<CourseRedirect slug={page.slug}/>:<InteriorPage page={page}/>}

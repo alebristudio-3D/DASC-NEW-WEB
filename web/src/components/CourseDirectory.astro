@@ -1,0 +1,16 @@
+---
+import {ChevronDown} from '@lucide/astro';
+import {ofertaEducativa} from '../data/ofertaEducativa';
+import {normalizeInlineAppearance} from '../lib/legacyAppearance';
+import {url} from '../lib/urls';
+import '../styles/course-directory.css';
+const documents=import.meta.glob('../content/pages/curso-*.html',{query:'?raw',import:'default',eager:true}) as Record<string,string>;
+const courses=ofertaEducativa.filter(p=>p.category==='Educación Continua');
+---
+<section id="cursos" class="course-directory"><div class="container"><span class="eyebrow">Educación Continua</span><h2>Cursos para tu siguiente paso.</h2><p>Consulta el enfoque y los requisitos de cada curso. Confirma próximas aperturas, modalidades y costos con el equipo de DASC.</p><div class="course-directory-list">{courses.map(course=><details id={course.slug} class="course-detail"><summary><div><h3>{course.name}</h3><p>{course.description}</p></div><ChevronDown size={22}/></summary><div class="course-detail-body" set:html={normalizeInlineAppearance(documents[`../content/pages/${course.slug}.html`].replace(/__BASE__([^"<>\s]*)/g,(_,ref:string)=>url(ref)))}/></details>)}</div></div></section>
+<script is:inline src={url('js/course-requests.js')} defer></script>
+<script>
+ const openCourse=()=>{const id=decodeURIComponent(location.hash.slice(1));const details=document.getElementById(id);if(details instanceof HTMLDetailsElement&&details.classList.contains('course-detail'))details.open=true;};
+ openCourse();window.addEventListener('hashchange',openCourse);
+ document.addEventListener('click',event=>{const link=(event.target as Element).closest<HTMLAnchorElement>('a');if(!link)return;const target=new URL(link.href,location.href);if(target.pathname===location.pathname&&target.hash){const details=document.getElementById(decodeURIComponent(target.hash.slice(1)));if(details instanceof HTMLDetailsElement)details.open=true;}});
+</script>

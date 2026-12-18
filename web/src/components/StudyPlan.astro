@@ -1,0 +1,26 @@
+---
+import {ChevronDown, ChevronsUpDown, Printer, Download} from '@lucide/astro';
+import type {extractPlan} from '../lib/studyPlan';
+import '../styles/study-plan.css';
+import {url} from '../lib/urls';
+interface Props{plan:NonNullable<ReturnType<typeof extractPlan>['plan']>;program:string;programSlug:string;}
+const {plan,program,programSlug}=Astro.props;
+---
+<section id={plan.id} class="study-plan" data-study-plan aria-labelledby="study-plan-heading"><div class="container">
+ <div class="study-plan-heading"><div><span class="eyebrow">Plan de estudios / {program}</span><h2 id="study-plan-heading">{plan.title}</h2>{plan.description&&<p>{plan.description}</p>}</div><div class="study-plan-tools"><button type="button" data-expand-plan aria-expanded="false"><ChevronsUpDown size={17}/><span>Expandir todo</span></button><button type="button" data-print-plan title="Imprimir plan o guardar como PDF" aria-label="Imprimir plan o guardar como PDF"><Printer size={18}/></button>{plan.pdf&&<a href={plan.pdf} download><Download size={17}/> PDF</a>}</div></div>
+ <div class="plan-periods">{plan.groups.map((group,i)=><details id={group.id} class="plan-period" open={i===0}><summary><span class="period-number">{String(i+1).padStart(2,'0')}</span><span class="period-name">{group.title}{group.subtitle&&<small>{group.subtitle}</small>}</span><span class="subject-count">{group.subjects.length} materias</span><ChevronDown size={20}/></summary><ul>{group.subjects.map(subject=><li>{subject}</li>)}</ul></details>)}</div>
+ <div class="plan-next-step"><p>¿Quieres saber cómo ingresar a {program}? Confirma requisitos, costo total y horarios del próximo ingreso con admisiones.</p><a class="button secondary" href={url(`admisiones/?program=${programSlug}&intent=ingreso#consulta-admisiones`)}>Consultar mi ingreso</a></div>
+</div></section>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-study-plan]').forEach(host=>{
+  const periods=Array.from(host.querySelectorAll<HTMLDetailsElement>('details'));
+  const expand=host.querySelector<HTMLButtonElement>('[data-expand-plan]')!;
+  function sync(){const all=periods.every(p=>p.open);expand.setAttribute('aria-expanded',String(all));expand.querySelector('span')!.textContent=all?'Contraer todo':'Expandir todo';}
+  expand.addEventListener('click',()=>{const open=!periods.every(p=>p.open);periods.forEach(p=>p.open=open);sync();});
+  periods.forEach(p=>p.addEventListener('toggle',sync));
+  let prior:boolean[]=[];
+  window.addEventListener('beforeprint',()=>{prior=periods.map(p=>p.open);periods.forEach(p=>p.open=true);});
+  window.addEventListener('afterprint',()=>{periods.forEach((p,i)=>p.open=prior[i]??false);document.body.classList.remove('printing-plan');});
+  host.querySelector('[data-print-plan]')?.addEventListener('click',()=>{document.body.classList.add('printing-plan');window.print();});
+ });
+</script>

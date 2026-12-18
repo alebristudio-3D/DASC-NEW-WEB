@@ -1,0 +1,78 @@
+/* DASC blue anchors the brand; ink surfaces separate content from navigation. */
+:root{--surface-page:#082659;--surface-section:#003399;--surface-panel:#102b4c;--surface-raised:#1b3c60;--text-primary:#f7faff;--text-secondary:#dce7f4;--text-muted:#c1d1e6;--text-link:#bfe9ff;--control-border:#688db9}
+body{font-size:17px;line-height:1.65}
+.nav-inner{gap:20px}.nav-links{font-size:15px;gap:18px;font-weight:600;line-height:1.5}
+.navbar .container{width:min(1280px,calc(100% - 48px));max-width:none}.navbar .brand{flex-shrink:0}
+.nav-links>a,.nav-dropdown>summary{min-height:44px;display:flex;align-items:center}
+.brand small{font-size:11px}.navbar .small{font-size:14px;padding:12px 16px}
+.dropdown-panel{background:#102b4c;padding:28px;border-color:#688db9}
+.dropdown-panel a{font-size:15px;padding:12px 10px;border-radius:4px;color:#e2edfa;line-height:1.6}
+.dropdown-panel a:hover,.dropdown-panel a:focus-visible{background:#214976;color:white}
+.mega-grid{gap:32px}.mega-grid h2{font-size:14px;color:#95ece3;margin:0 0 12px;padding:0 10px}.mega-bottom{padding-top:12px;border-color:#54789f}
+.nav-group>summary{font-size:14px;color:#95ece3;min-height:40px;margin-bottom:6px;padding-inline:10px;pointer-events:none}.nav-group>summary>svg{display:none}.nav-group>div{padding:0}
+.nav-links>a[aria-current=page]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.nav-dropdown:has(a[aria-current=page])>summary{color:#b9f1e8}
+.dropdown-panel a[aria-current=page]{background:#003399;color:white;box-shadow:inset 3px 0 #95ece3}
+.eyebrow,.mono{font-size:12px;line-height:1.8}.button{font-size:15px;min-height:48px;padding:15px 24px;line-height:1.5}.text-link{font-size:15px;line-height:1.6}
+.hero-copy{font-size:18px;max-width:610px}.hero-institution{font-size:16px}.hero-facts{font-size:13px;flex-wrap:wrap}.hero-caption{font-size:12px}
+.decision-tools>a{padding-block:40px}.decision-tools h2{font-size:22px}.decision-tools p{font-size:15px;line-height:1.7}
+.section-heading>p,.hyflex-grid>div>p,.closing p{font-size:17px;line-height:1.85}
+.program-grid{gap:24px}.program-card{padding:32px;background:var(--surface-panel)}.program-card:hover{background:var(--surface-raised)}
+.program-card h3{font-size:23px;line-height:1.4;margin:24px 0 16px}.program-card p{font-size:16px;line-height:1.85;margin-bottom:28px}
+.program-meta,.program-bottom{font-size:12px;line-height:1.65}.catalog-compare{font-size:14px;gap:12px;padding-top:20px;min-height:48px}.catalog-compare input{width:20px;height:20px;flex-shrink:0}
+.catalog-results p,.catalog-results a{font-size:13px}.catalog-search input{font-size:16px}.filters{gap:10px}.filters button{font-size:14px;min-height:44px;padding:10px 18px}
+.hyflex-grid{gap:64px}.hyflex-modes{padding:32px}.mode h3{font-size:18px}.mode p{font-size:15px;line-height:1.7}.hyflex-modes>small{font-size:13px;line-height:1.8}
+.footer-grid{gap:36px}.footer-grid h2{font-size:15px}.footer-grid p,.footer-grid a:not(.brand){font-size:15px;line-height:1.85}.footer-bottom{font-size:13px}
+.interior-hero{padding-bottom:64px}.interior-hero-grid{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:56px}.interior-hero p{font-size:18px;line-height:1.85}.breadcrumbs{font-size:13px;flex-wrap:wrap}
+.program-facts{padding:32px}.program-facts dt{font-size:12px}.program-facts dd{font-size:16px;line-height:1.85}.program-facts div+div{margin-top:24px}
+html body .migrated-page{font-size:17px;line-height:1.85}
+html body .migrated-page :is(.site-container,.dasc-container,.container,.wrap,.dasc-wrap){width:min(1280px,calc(100% - 64px))!important;max-width:100%!important;margin-inline:auto!important}
+html body .migrated-page :is(p,li,dd){font-size:17px!important;line-height:1.85!important;font-weight:400!important}
+html body .migrated-page h2{font-size:32px!important;line-height:1.35!important;margin-bottom:24px}
+html body .migrated-page h3{font-size:22px!important;line-height:1.45!important;margin-bottom:14px;font-weight:700!important}
+html body .migrated-page :is(label,legend,summary){line-height:1.65}
+html body .migrated-page :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px!important;padding:14px!important;line-height:1.6!important;min-height:50px}
+html body .migrated-page :is(button,[class*="btn"],[class*="button"]){font-size:15px!important;line-height:1.6!important;min-height:48px}
+html body .migrated-page :is(.admission-card,.site-card,.dasc-card,.dasc-tech-card,.dasc-value-card,.dasc-feature-card){padding:32px!important;height:auto!important}
+html body .migrated-page .dasc-card .dasc-story-item{border:0!important;border-radius:0!important;background:transparent!important;padding:24px 0!important;gap:20px}
+html body .migrated-page .dasc-card .dasc-story-item+.dasc-story-item{border-top:1px solid #688db9!important}
+html body .migrated-page .dasc-trust-item{border-radius:6px!important;padding:28px!important;height:auto!important}
+html body .migrated-page :is(.dasc-card-grid--three,.dasc-di-card-grid,.dasc-hyflex-cards){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:24px!important}
+html body .migrated-page .decision-grid{gap:24px!important}
+html body .migrated-page .decision-grid article{padding:32px!important}
+html body .migrated-page .program-jump{gap:12px!important;background:transparent!important}
+html body .migrated-page .program-jump a{font-size:16px;min-height:54px}
+html body .migrated-page .study-plan-heading p{font-size:17px}.study-plan-heading{gap:32px}.study-plan-tools{flex-wrap:wrap;flex-shrink:1}
+html body .migrated-page .plan-period summary{padding:24px 28px}.period-name{font-size:18px}.period-name small{font-size:14px}.subject-count{font-size:12px}
+html body .migrated-page .plan-period li{font-size:16px!important;padding-block:16px}.plan-periods{gap:16px}
+html body .migrated-page :is(.site-form-disclosure,.admission-notice){font-size:15px!important;line-height:1.8}
+html body .migrated-page :is(th,td){font-size:15px;line-height:1.75}
+html body .migrated-page table :is(p,li,dd){font-size:15px!important}
+html body .migrated-page .fc :is(th,td,p,li){font-size:14px!important}
+@media(min-width:768px) and (max-width:1099px){.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.nav-links>a,.nav-dropdown>summary,.navbar .brand small{white-space:nowrap}}
+@media(max-width:1199px){
+ .nav-links{font-size:18px;padding:28px}.nav-links.open{gap:14px}.dropdown-panel a{font-size:16px;padding:14px 10px}.mega-grid{gap:24px}.navbar .small{font-size:16px}
+ .nav-group>summary{pointer-events:auto;min-height:48px;font-size:16px;margin:0;justify-content:space-between}.nav-group>summary>svg{display:block;transition:transform .2s}.nav-group[open]>summary>svg{transform:rotate(180deg)}.nav-group>div{padding:8px 0 4px 10px;border-left:1px solid #688db9}.mega-grid .nav-group{border-bottom:1px solid #54789f;padding-bottom:12px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:40px}.footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:1023px){.interior-hero-grid{grid-template-columns:1fr;gap:32px}.program-facts{max-width:760px}.hyflex-grid{gap:36px}.study-plan-heading{flex-wrap:wrap}}
+@media(max-width:767px){
+ body{font-size:16px}.brand small{font-size:10px}.nav-links{padding:20px 16px}.dropdown-panel{padding:20px 14px}.mega-grid{gap:28px}.mega-grid h2{font-size:14px}.dropdown-panel a{font-size:16px}
+ .navbar .container{width:calc(100% - 32px)}
+ .button{font-size:15px;min-height:48px;padding:14px 20px}.hero-copy{font-size:17px}.hero-institution{font-size:14px}.hero-facts{font-size:12px}.hero-caption{font-size:11px}
+ .decision-tools h2{font-size:20px}.decision-tools p{font-size:14px}.section-heading>p,.hyflex-grid>div>p,.closing p{font-size:16px}
+ .program-card{padding:26px}.program-card h3{font-size:22px}.program-card p{font-size:16px}.program-meta,.program-bottom{font-size:12px}.catalog-compare{font-size:14px}.catalog-results p{font-size:12px}.filters button{font-size:13px;padding:11px 14px}
+ .hyflex-modes{padding:24px}.mode{gap:16px}.mode p{font-size:14px}.footer-grid{gap:32px}.footer-grid p,.footer-grid a:not(.brand){font-size:15px}
+ .interior-hero p{font-size:17px}.program-facts{padding:24px}.breadcrumbs{font-size:12px}
+ html body .migrated-page :is(.site-container,.dasc-container,.container,.wrap,.dasc-wrap){width:calc(100% - 32px)!important}
+ html body .migrated-page :is(p,li,dd){font-size:16px!important}
+ html body .migrated-page h2{font-size:27px!important}html body .migrated-page h3{font-size:21px!important}
+ html body .migrated-page :is(.admission-card,.site-card,.dasc-card,.dasc-tech-card,.dasc-value-card,.dasc-feature-card){padding:24px!important}
+ html body .migrated-page .decision-grid article{padding:24px!important}
+ html body .migrated-page .program-jump a{font-size:15px;padding:14px 10px!important}
+ html body .migrated-page .plan-period summary{padding:20px 16px}.period-name{font-size:16px}.period-name small{font-size:13px}.subject-count{font-size:11px}
+ html body .migrated-page .plan-period li{font-size:15px!important}.plan-period ul{padding-left:24px;padding-right:24px}
+ .study-plan-tools{gap:12px}.study-plan-tools button span{font-size:14px}.comparison-heading{white-space:normal}
+}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}}

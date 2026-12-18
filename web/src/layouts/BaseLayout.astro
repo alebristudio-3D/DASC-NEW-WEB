@@ -1,0 +1,19 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { MessageCircle } from '@lucide/astro';
+import { url, whatsapp } from '../lib/urls';
+import '../styles/global.css';
+import '../styles/privacy-overrides.css';
+import '../styles/visual-theme.css';
+import '../styles/institutional-blue.css';
+import '../styles/mobile.css';
+import '../styles/layout-guards.css';
+import '../styles/readability.css';
+import '../styles/admission-journey.css';
+import {programTheme} from '../lib/programTheme';
+interface Props { title: string; description?: string; robots?: string; programAccent?:string; }
+const {title,description = 'Estudia licenciaturas, ingenierías, maestrías y educación continua en DASC Puebla con enfoque tecnológico, práctico y modalidad HyFlex.'} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html><html lang="es-MX"><head><meta charset="UTF-8"/><base href={url()}/><meta name="robots" content={Astro.props.robots || "index, follow"}/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="theme-color" content="#003399"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(url('assets/social-dasc.png'),Astro.site)}/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href={url('favicon.svg')} type="image/svg+xml"/><link rel="alternate icon" href={url('favicon.ico')}/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/><link rel="stylesheet" href={url('css/privacy.css')}/></head><body data-program={Astro.props.programAccent ? true : undefined} style={programTheme(Astro.props.programAccent)}><a class="skip-link" href="#contenido">Saltar al contenido</a><Navbar/><main id="contenido"><slot/></main><Footer/><a class="whatsapp" href={whatsapp} data-track="floating_whatsapp" aria-label="Hablar con DASC por WhatsApp" target="_blank" rel="noopener noreferrer"><MessageCircle size={25}/></a><script is:inline src={url('js/privacy.js')} defer></script><script is:inline src={url('js/measurement.js')} defer></script><script>import '../scripts/measurement'; import '../scripts/routes'; import '../scripts/mobile';</script></body></html>

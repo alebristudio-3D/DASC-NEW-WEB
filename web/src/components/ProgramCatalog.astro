@@ -1,0 +1,29 @@
+---
+import { Search, ArrowUpRight, GitCompareArrows, X, RotateCcw, ArrowRight } from '@lucide/astro';
+import {ofertaEducativa,categorias} from '../data/ofertaEducativa';
+import {url} from '../lib/urls';
+import '../styles/catalog.css';
+import {continuingEducation as continuing} from '../data/continuingEducation';
+const interests: Record<string,string> = {
+ 'administracion-y-sistemas':'negocios gestión empresas administración liderazgo organización',
+ 'diseno-interactivo':'diseño creatividad animación videojuegos interfaces arte ux ui',
+ 'mercadotecnia-digital':'marketing redes publicidad negocios comunicación marcas',
+ 'sistemas-computacionales':'tecnología programación redes infraestructura computación informática',
+ 'ingenieria-en-software':'tecnología programación aplicaciones desarrollo software código',
+ 'ingenieria-industrial':'industria procesos logística producción ingeniería calidad',
+};
+const programs=[...ofertaEducativa.filter(p=>p.category!=='Educación Continua'),continuing].sort((a,b)=>categorias.indexOf(a.category as typeof categorias[number])-categorias.indexOf(b.category as typeof categorias[number]));
+---
+<section id="programas" class="container programs-section" data-catalog>
+ <div class="section-heading"><div><span class="eyebrow">Oferta educativa / DASC</span><h2>Elige qué quieres<br/><span>hacer posible.</span></h2></div><p>Explora por carrera, curso o interés. Consulta la formación que conecta con tu siguiente paso.</p></div>
+ <div class="catalog-search"><Search size={21}/><label class="sr-only" for="program-search">Buscar carrera, curso o interés</label><input id="program-search" type="search" placeholder="Programación, diseño, negocios, Excel…" autocomplete="off"/><button type="button" data-clear-search aria-label="Limpiar búsqueda" title="Limpiar búsqueda" hidden><X size={18}/></button></div>
+ <div class="filters" role="group" aria-label="Filtrar programas"><button class="selected" data-filter="Todos" aria-pressed="true">Todos</button>{categorias.map(c=><button data-filter={c} aria-pressed="false">{c}</button>)}</div>
+ <div class="catalog-results"><p data-catalog-status role="status" aria-live="polite">{programs.length} opciones de formación</p><a href={url('test-vocacional.html')}>¿Aún no sabes qué estudiar? <ArrowUpRight size={14}/></a></div>
+ <div class="program-grid">{programs.map(p=><article class="program-card" data-category={p.category} data-search={`${p.name} ${p.description} ${interests[p.slug] || ''}`} style={`--accent:${p.accent}`}>
+   <div class="program-meta"><span>{p.category}</span><ArrowUpRight size={19}/></div><h3><a href={url(p.href)}>{p.name}</a></h3><p>{p.description}</p><div class="program-bottom"><span>{p.duration || 'Actualización profesional'}</span><span class="accent-line"></span></div>
+   {p.rvoe && <label class="catalog-compare"><input type="checkbox" data-compare-slug={p.slug} data-compare-name={p.name} aria-label={`Comparar ${p.name}`}/><GitCompareArrows size={16}/> Comparar</label>}
+ </article>)}</div>
+ <div class="catalog-empty" data-catalog-empty hidden><Search size={30}/><h3>No encontramos coincidencias</h3><p>Prueba con otro interés o consulta todos los programas.</p><button class="button secondary" type="button" data-reset-catalog><RotateCcw size={16}/> Restablecer filtros</button></div>
+ <template data-remove-icon><X size={16}/></template><div class="comparison-tray" data-comparison-tray hidden aria-label="Carreras seleccionadas para comparar"><div class="container comparison-inner"><div class="comparison-heading"><GitCompareArrows size={21}/><strong data-comparison-count>Comparar carreras</strong></div><ul data-comparison-chips aria-label="Selección actual"></ul><div class="comparison-actions"><button type="button" data-clear-comparison-tray title="Limpiar selección" aria-label="Limpiar selección"><RotateCcw size={18}/></button><a class="button primary" data-open-comparison href={url('comparar-carreras.html')}>Comparar <ArrowRight size={17}/></a></div></div></div>
+</section>
+<script>import '../scripts/catalog';</script>

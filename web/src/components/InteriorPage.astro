@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {url} from '../lib/urls';
+import '../styles/interiors.css';
+import pages from '../data/pages.json';
+import {parseHTML} from 'linkedom';
+import {extractPlan} from '../lib/studyPlan';
+import StudyPlan from './StudyPlan.astro';
+import ProgramCatalog from './ProgramCatalog.astro';
+import {layoutOnlyCss,normalizeInlineAppearance} from '../lib/legacyAppearance';
+import CourseDirectory from './CourseDirectory.astro';
+import AdmissionsContent from './AdmissionsContent.astro';
+interface Props { page: (typeof pages)[number]; }
+const {page}=Astro.props;
+const base=url();
+const documents=import.meta.glob('../content/pages/*',{query:'?raw',import:'default',eager:true}) as Record<string,string>;
+let html=normalizeInlineAppearance(documents[`../content/pages/${page.slug}.html`].replace(/__BASE__([^"<>\s]*)/g,(_,ref:string)=>url(ref)));
+const extracted=extractPlan(html);
+html=extracted.html;
+if(page.slug==='educacion-continua'){
+ const {document}=parseHTML(`<html><body>${html}</body></html>`);
+ document.querySelector('#cursos')?.replaceWith(document.createTextNode('___COURSE_DIRECTORY___'));
+ html=document.body.innerHTML;
+}
+if(page.slug==='oferta-educativa'){
+ const {document}=parseHTML(`<html><body>${html}</body></html>`);
+ document.querySelector('.dasc-filter-wrap')?.remove();
+ document.querySelector('#programas-dasc .dasc-section-head')?.remove();
+ document.querySelector('.dasc-program-grid')?.remove();
+ html=document.body.innerHTML;
+}
+const parts=html.split(/(___STUDY_PLAN___|___COURSE_DIRECTORY___)/);
+const planId=extracted.plan?.id;
+const css=layoutOnlyCss(documents[`../content/pages/${page.slug}.css`].replaceAll('__BASE__',base));
+---
+<BaseLayout title={`${page.title} | DASC`} description={page.intro} robots={page.robots} programAccent={page.facts.length>0?page.accent:undefined}>
+  <style is:inline set:html={css}/>
+  <header class="interior-hero" style={`--program-accent:${page.accent}`}>
+    <div class="container"><nav aria-label="Ruta de navegación" class="breadcrumbs"><a href={url()}>Inicio</a><span>/</span><a href={url('oferta-educativa.html')}>DASC</a></nav><div class="interior-hero-grid"><div><span class="eyebrow">DASC / Instituto Tecnológico Universitario</span><h1>{page.title}</h1><p>{page.intro}</p>{(page.facts.length > 0 || page.slug.startsWith('curso-')) && <div class="actions">{planId&&<a class="button primary" href={`#${planId}`}>Ver plan de estudios</a>}<a class:list={['button',planId?'secondary':'primary']} href={`${url('admisiones.html')}?program=${page.slug}`}>Solicitar información</a>{page.facts.length > 0 && <a class="text-link hero-compare" href={`${url('comparar-carreras.html')}?programs=${page.slug}`}>Comparar carrera →</a>}</div>}</div>{page.facts.length > 0 && <dl class="program-facts">{page.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}<div><dt>Horario y modalidad</dt><dd>Consulta las opciones vigentes para tu programa con admisiones.</dd></div></dl>}</div></div>
+  </header>
+  {page.slug==='oferta-educativa'&&<ProgramCatalog/>}
+  <div data-page={page.slug} class:list={['migrated-page',page.bodyClass]} style={`--program-accent:${page.accent}`}>{page.slug==='admisiones'?<AdmissionsContent/>:parts.map(part=>part==='___STUDY_PLAN___' && extracted.plan ? <StudyPlan plan={extracted.plan} program={page.title} programSlug={page.slug}/> : part==='___COURSE_DIRECTORY___'?<CourseDirectory/>:<Fragment set:html={part}/>)}</div>
+  {page.scripts.map(script=>script.src ? <script is:inline src={url(script.src)} type={script.type || undefined} defer></script> : <script is:inline type={script.type || undefined} set:html={script.code}/>)}
+</BaseLayout>

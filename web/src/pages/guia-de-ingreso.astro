@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {ArrowRight,Compass,GitCompareArrows,MessageCircle} from '@lucide/astro';
+import {ofertaEducativa} from '../data/ofertaEducativa';
+import {url} from '../lib/urls';
+import '../styles/admission-journey.css';
+import '../styles/interiors.css';
+import {continuingEducation} from '../data/continuingEducation';
+const programs=[...ofertaEducativa.filter(p=>p.category!=='Educación Continua'),continuingEducation];
+const topics:Record<string,string>={
+ 'administracion-y-sistemas':'negocios','mercadotecnia-digital':'negocios',
+ 'diseno-interactivo':'diseno','sistemas-computacionales':'tecnologia',
+ 'ingenieria-en-software':'tecnologia','ingenieria-industrial':'industria',
+ 'maestria-en-administracion':'negocios','maestria-en-calidad-y-productividad':'industria',
+ 'maestria-en-innovacion-y-gestion-de-proyectos-de-ti':'tecnologia',
+};
+const faqs=[
+ ['Todavía no sé qué estudiar. ¿Por dónde empiezo?','Explora tus intereses con el Test Vocacional y revisa las materias de dos o tres carreras. Después puedes compararlas o pedir orientación sin tener una carrera decidida.'],
+ ['Trabajo. ¿Qué debo confirmar antes de elegir?','Consulta horarios, actividades presenciales, prácticas y disponibilidad de HyFlex para el programa y periodo que te interesa. La modalidad no implica que todas las actividades sean a distancia.'],
+ ['¿Dónde consulto el plan y el RVOE?','Cada página de carrera muestra su plan y el RVOE publicado en el catálogo institucional. Solicita a admisiones la confirmación de los datos correspondientes al plan, modalidad y campus de tu interés.'],
+ ['¿Cómo conozco el costo total y los documentos de ingreso?','Solicita un desglose de inscripción, colegiaturas y cargos adicionales, junto con las condiciones de los apoyos, documentos aceptados y fechas aplicables a tu programa. No necesitas enviar documentos por esta guía.'],
+ ['¿La consulta registra mi inscripción o reserva una visita?','No. El formulario de admisiones prepara un mensaje que puedes revisar y enviar por WhatsApp. Admisiones debe confirmar recepción, disponibilidad, requisitos y cualquier paso posterior.'],
+];
+---
+<BaseLayout title="Guía para elegir e ingresar | DASC" description="Explora programas DASC según tu siguiente etapa, compara carreras y prepara una consulta de admisiones con las preguntas importantes.">
+ <header class="interior-hero journey-hero"><div class="container">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href={url()}>Inicio</a><span>/</span><span aria-current="page">Guía de ingreso</span></nav>
+  <span class="eyebrow">Orientación y admisiones</span><h1>Encuentra tu siguiente paso.</h1>
+  <p>Explora tus opciones, revisa lo que necesitas confirmar y conversa con admisiones. No hace falta tener una carrera decidida.</p>
+  <div class="actions"><a class="button primary" href={url('guia-de-ingreso/#explorar')}>Explorar mis opciones <ArrowRight size={18}/></a><a class="button secondary" href={url('admisiones/?intent=orientacion')}>Pedir orientación <MessageCircle size={18}/></a></div>
+ </div></header>
+ <section class="container journey-section" id="explorar" data-orientation aria-labelledby="orientation-heading">
+  <div class="section-heading"><div><span class="eyebrow">01 / Tu siguiente etapa</span><h2 id="orientation-heading">¿Qué estás buscando?</h2></div><p>Estas opciones son un punto de partida, no una evaluación vocacional ni una garantía de ingreso.</p></div>
+  <div class="journey-filters"><label for="study-stage">Mi siguiente paso<select id="study-stage"><option value="grado">Empezar una licenciatura o ingeniería</option><option value="trabajo">Estudiar mientras trabajo</option><option value="posgrado">Cursar una maestría</option><option value="curso">Actualizarme con un curso</option></select></label><label for="study-interest">Área que me interesa<select id="study-interest"><option value="todos">Quiero explorar todas</option><option value="tecnologia">Tecnología y sistemas</option><option value="diseno">Diseño y creatividad</option><option value="negocios">Negocios y mercadotecnia</option><option value="industria">Industria y calidad</option></select></label></div>
+  <p class="journey-context" data-work-context hidden>Si trabajas, confirma horarios y actividades presenciales antes de elegir. <a href={url('modalidad-hyflex/')}>Conoce Modalidad HyFlex <ArrowRight size={15}/></a></p>
+  <p data-orientation-status role="status" aria-live="polite"></p>
+  <div class="journey-options">{programs.map(p=><article data-orientation-option data-slug={p.slug} data-stage={p.category==='Maestrías'?'posgrado':p.category==='Educación Continua'?'curso':'grado'} data-topic={topics[p.slug]||'curso'}><div><span class="eyebrow">{p.category}</span><h3><a href={url(p.href)}>{p.name}</a></h3><p>{p.description}</p>{p.duration&&<small>{p.duration}</small>}</div><a class="journey-option-link" href={url(p.href)} aria-label={`Explorar ${p.name}`} title={`Explorar ${p.name}`}><ArrowRight size={22}/></a></article>)}</div>
+  <div data-orientation-empty hidden><p>No hay opciones publicadas en esta combinación. Puedes cambiar el área o pedir orientación para explorar otras rutas.</p><a class="button secondary" href={url('admisiones/?intent=orientacion')}>Hablar con admisiones <ArrowRight size={18}/></a></div>
+  <p class="journey-small" data-course-context hidden>Todos los cursos y sus detalles se concentran en Educación Continua. Confirma fechas, requisitos y disponibilidad antes de inscribirte.</p>
+  <noscript><p>Consulta todas las opciones anteriores o visita la <a href={url('oferta-educativa/')}>oferta educativa</a>.</p></noscript>
+ </section>
+ <section class="journey-band"><div class="container journey-section"><span class="eyebrow">02 / Elige con información</span><h2>Antes de decidir, confirma esto.</h2><ol class="journey-checklist"><li><h3>La formación</h3><p>Plan de estudios, duración, RVOE publicado y actividades del programa.</p></li><li><h3>La compatibilidad</h3><p>Horarios, modalidad, prácticas y asistencia presencial que necesitarás cubrir.</p></li><li><h3>La inversión y el ingreso</h3><p>Costo total, condiciones de apoyos, documentos, fechas y siguientes pasos.</p></li></ol><div class="actions"><a class="button secondary" href={url('comparar-carreras/')}><GitCompareArrows size={18}/> Comparar carreras</a><a class="button secondary" href={url('test-vocacional/')}><Compass size={18}/> Explorar mis intereses</a><a class="button primary" href={url('admisiones/?intent=costos')}>Solicitar información completa <ArrowRight size={18}/></a></div></div></section>
+ <section class="container journey-section" aria-labelledby="questions-title"><span class="eyebrow">03 / Resuelve tus dudas</span><h2 id="questions-title">Preguntas antes de ingresar.</h2><div class="journey-faq">{faqs.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div><p class="journey-small">También puedes llamar al <a href="tel:2226309002">222 630 9002</a> o escribir a <a href="mailto:informes@dasc.edu.mx">informes@dasc.edu.mx</a>.</p></section>
+</BaseLayout>
+<script>import '../scripts/orientation';</script>

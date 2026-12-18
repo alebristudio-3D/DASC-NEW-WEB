@@ -1,0 +1,45 @@
+---
+import { Menu, ChevronDown, ArrowUpRight, X } from '@lucide/astro';
+import { ofertaEducativa, categorias } from '../data/ofertaEducativa';
+import { url, alumnos } from '../lib/urls';
+---
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Menú principal">
+    <a class="brand" href={url()} aria-label="DASC Inicio"><strong>DASC<span>®</span></strong><small>Instituto Tecnológico<br/>Universitario</small></a>
+    <button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu"><Menu size={24}/><X class="close-icon" size={24}/></button>
+    <div id="main-menu" class="nav-links">
+      <a href={url()}>Inicio</a><a href={url('nosotros.html')}>Nosotros</a><a href={url('modalidad-hyflex.html')}>Estudia mientras trabajas</a>
+      <details class="nav-dropdown mega"><summary>Oferta educativa <ChevronDown size={14}/></summary><div class="dropdown-panel mega-grid">
+        {categorias.filter(category=>category!=='Educación Continua').map(category => <details class="nav-group" open><summary>{category}<ChevronDown size={16}/></summary><div>{ofertaEducativa.filter(p => p.category === category).map(p => <a href={url(p.href)}>{p.name}</a>)}</div></details>)}
+        <div><a class="continuing-nav" href={url('educacion-continua.html')}>Educación Continua <ArrowUpRight size={16}/></a></div>
+        <div class="mega-bottom"><a href={url('oferta-educativa.html')}>Oferta educativa <ArrowUpRight size={16}/></a><a href={url('modalidad-hyflex.html')}>Modalidad HyFlex</a></div>
+      </div></details>
+      <a href={url('contacto.html')}>Contacto</a>
+      <details class="nav-dropdown"><summary>Alumnos <ChevronDown size={14}/></summary><div class="dropdown-panel">{alumnos.map(([name,href]) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}{[['Reglamento','reglamento.html'],['Calendarios','calendarios.html'],['Convocatoria de becas','convocatoria-de-becas.html']].map(([name,href]) => <a href={url(href)}>{name}</a>)}</div></details>
+      <a class="button primary small" href={url('admisiones.html')}>Admisiones <ArrowUpRight size={15}/></a>
+    </div>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.mobile-toggle');
+  const menu = document.querySelector<HTMLElement>('#main-menu');
+  function close() { button?.setAttribute('aria-expanded','false');button?.setAttribute('aria-label','Abrir menú'); menu?.classList.remove('open');document.body.classList.remove('nav-is-open'); document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown').forEach(d => d.open = false); }
+  button?.addEventListener('click', () => { const open = button.getAttribute('aria-expanded') !== 'true'; button.setAttribute('aria-expanded', String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú'); menu?.classList.toggle('open',open);document.body.classList.toggle('nav-is-open',open); });
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown');
+  dropdowns.forEach(d => {
+    d.addEventListener('mouseenter', () => { if(matchMedia('(min-width:1200px)').matches) d.open = true; });
+    d.addEventListener('mouseleave', () => { if(matchMedia('(min-width:1200px)').matches && !d.contains(document.activeElement)) d.open = false; });
+    d.addEventListener('toggle', () => { if(d.open) dropdowns.forEach(other => { if(other !== d) other.open = false; }); });
+    d.addEventListener('focusout', e => { if(!d.contains(e.relatedTarget as Node)) d.open = false; });
+  });
+  document.addEventListener('click',e => { if(!(e.target as Element).closest('.navbar')) close(); });
+  document.addEventListener('keydown',e => { if(e.key === 'Escape') { const summary=document.activeElement?.closest('.nav-dropdown')?.querySelector('summary');close();if(matchMedia('(min-width:1200px)').matches)summary?.focus();else button?.focus(); } });
+  matchMedia('(min-width:1200px)').addEventListener('change', close);
+  const route=(pathname:string)=>pathname.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/\/$/,'');
+  document.querySelectorAll<HTMLAnchorElement>('.navbar a[href]').forEach(link=>{const target=new URL(link.href);if(target.origin===location.origin&&route(target.pathname)===route(location.pathname))link.setAttribute('aria-current','page');});
+  const groups=document.querySelectorAll<HTMLDetailsElement>('.nav-group');
+  const syncGroups=()=>groups.forEach(group=>{const desktop=matchMedia('(min-width:1200px)').matches;group.open=desktop||!!group.querySelector('[aria-current=page]');group.querySelector('summary')!.tabIndex=desktop?-1:0;});
+  syncGroups();
+  matchMedia('(min-width:1200px)').addEventListener('change',syncGroups);
+  groups.forEach(group=>group.querySelector('summary')?.addEventListener('click',event=>{if(matchMedia('(min-width:1200px)').matches)event.preventDefault();}));
+</script>

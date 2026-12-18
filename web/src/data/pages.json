@@ -1,0 +1,1650 @@
+[
+  {
+    "slug": "404",
+    "title": "Página no encontrada",
+    "intro": "La ruta solicitada no existe o cambi de ubicación.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "administracion-y-sistemas",
+    "title": "Administración y Sistemas",
+    "intro": "Administración de organizaciones y herramientas de sistemas.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "8 semestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "SE-SES/21/114/01/2888/2023/SIE"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#d0ab15",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"administracion-y-sistemas\";\n  const PROGRAM_NAME = \"Administración y Sistemas\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n\n      if (message) {\n        link.href = buildWhatsAppUrl(message);\n      }\n\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupTabs() {\n    const tabsWrapper = document.querySelector(\"[data-tabs]\");\n    if (!tabsWrapper) return;\n\n    const tabButtons = Array.from(tabsWrapper.querySelectorAll(\"[data-tab]\"));\n    const panels = Array.from(tabsWrapper.querySelectorAll(\".dasc-panel\"));\n\n    function activateTab(button) {\n      const targetPanel = document.getElementById(button.dataset.tab);\n      if (!targetPanel) return;\n\n      tabButtons.forEach((tab) => {\n        const isActive = tab === button;\n        tab.classList.toggle(\"is-active\", isActive);\n        tab.setAttribute(\"aria-selected\", isActive ? \"true\" : \"false\");\n        tab.setAttribute(\"tabindex\", isActive ? \"0\" : \"-1\");\n      });\n\n      panels.forEach((panel) => {\n        const isActive = panel === targetPanel;\n        panel.classList.toggle(\"is-active\", isActive);\n        panel.hidden = !isActive;\n      });\n    }\n\n    tabButtons.forEach((button, index) => {\n      button.addEventListener(\"click\", () => activateTab(button));\n\n      button.addEventListener(\"keydown\", (event) => {\n        if (![\"ArrowRight\", \"ArrowLeft\", \"Home\", \"End\"].includes(event.key)) return;\n\n        event.preventDefault();\n\n        let nextIndex = index;\n\n        if (event.key === \"ArrowRight\") nextIndex = (index + 1) % tabButtons.length;\n        if (event.key === \"ArrowLeft\") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;\n        if (event.key === \"Home\") nextIndex = 0;\n        if (event.key === \"End\") nextIndex = tabButtons.length - 1;\n\n        tabButtons[nextIndex].focus();\n        activateTab(tabButtons[nextIndex]);\n      });\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", (event) => {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const mensaje = String(formData.get(\"mensaje\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de ${PROGRAM_NAME} 🌐🟡.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Correo: ${correo}`,\n        `Celular: ${celular}`,\n        mensaje ? `Mensaje: ${mensaje}` : \"Mensaje: Quiero conocer costos, horarios, becas y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", () => {\n    setupWhatsAppLinks();\n    setupTabs();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "admisiones",
+    "title": "Tu siguiente paso, con claridad.",
+    "intro": "Compara opciones, consulta condiciones y prepara una visita o sesión de orientación.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "alumnos",
+    "title": "Servicios para alumnos DASC",
+    "intro": "Accesos rápidos a plataformas, documentos y servicios escolares.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "aula-virtual",
+    "title": "Aula Virtual",
+    "intro": "Te estamos redirigiendo al sistema oficial.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "location.replace('https://dasc.edu.mx/avirtual/login/index.php');",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "calendario-dasc-2026-completo",
+    "title": "Consulta tu calendario académico",
+    "intro": "Calendario DASC 2026 con fechas académicas, actividades escolares y eventos relevantes para estudiantes.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "assets/vendor/fullcalendar-6.1.20.min.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "",
+        "code": "\n    const optionsConfig={semestral:{turnos:[{value:'matutino',label:'Matutino'},{value:'ejecutivo',label:'Ejecutivo'},{value:'sabatino',label:'Sabatino'}]},cuatrimestral:{turnos:[{value:'sabatino',label:'Sabatino'}]},maestria:{turnos:[{value:'maestria',label:'Maestría'}]}};\n    const gruposConfig={'semestral|matutino':[{value:'nuevo',label:'Nuevo ingreso'},{value:'reingreso',label:'Reingreso'}],'semestral|ejecutivo':[{value:'general',label:'General'}],'semestral|sabatino':[{value:'ambos',label:'Nuevo ingreso y reingreso'}],'cuatrimestral|sabatino':[{value:'general',label:'General'}],'maestria|maestria':[{value:'general',label:'General'}]};\n    const modulosConfig={'semestral|matutino|nuevo':[],'semestral|matutino|reingreso':[],'semestral|ejecutivo|general':[{value:'1',label:'Módulo 1'},{value:'2',label:'Módulo 2'}],'semestral|sabatino|ambos':[{value:'1',label:'Módulo 1'},{value:'2',label:'Módulo 2'}],'cuatrimestral|sabatino|general':[{value:'1',label:'Módulo 1'},{value:'2',label:'Módulo 2'}],'maestria|maestria|general':[]};\n    const infoTexts={\n      'semestral|matutino|nuevo|':'<p><strong>Calendario seleccionado:</strong> Semestral · Matutino · Nuevo ingreso.</p><p>Realiza el pago de tu colegiatura durante los primeros 10 días de cada mes.</p>',\n      'semestral|matutino|reingreso|':'<p><strong>Calendario seleccionado:</strong> Semestral · Matutino · Reingreso.</p><p>La toma de carga se realiza según matrícula dentro del periodo indicado.</p>',\n      'semestral|ejecutivo|general|1':'<p><strong>Calendario seleccionado:</strong> Semestral · Ejecutivo · Módulo 1.</p><p>Las fechas de fin de curso y exámenes ordinarios cambian según el día asignado en tu horario.</p>',\n      'semestral|ejecutivo|general|2':'<p><strong>Calendario seleccionado:</strong> Semestral · Ejecutivo · Módulo 2.</p><p>La toma de carga aplica únicamente para revalidaciones y casos especiales.</p>',\n      'semestral|sabatino|ambos|1':'<p><strong>Calendario seleccionado:</strong> Semestral · Sabatino · Módulo 1.</p><p>La plática de inducción aplica únicamente para alumnado de nuevo ingreso.</p>',\n      'semestral|sabatino|ambos|2':'<p><strong>Calendario seleccionado:</strong> Semestral · Sabatino · Módulo 2.</p><p>La toma de carga está dirigida a revalidaciones y casos especiales.</p>',\n      'cuatrimestral|sabatino|general|1':'<p><strong>Calendario seleccionado:</strong> Cuatrimestral · Sabatino · Módulo 1.</p>',\n      'cuatrimestral|sabatino|general|2':'<p><strong>Calendario seleccionado:</strong> Cuatrimestral · Sabatino · Módulo 2.</p><p>La toma de carga aplica solo para revalidaciones.</p>',\n      'maestria|maestria|general|':'<p><strong>Calendario seleccionado:</strong> Maestría.</p><p>Aquí podrás consultar sesiones de materia, entregas de actas, recuperación e inicio del siguiente cuatrimestre.</p>'\n    };\n    function evt(title,start,end,tipo,modalidad,turno,grupo,modulo,displayDate,note=''){return{title,start,end,color:colorByType(tipo),textColor:tipo === 'examen' ? '#1f1f1f' : '#ffffff',extendedProps:{tipo,modalidad,turno,grupo,modulo,displayDate,note}};}\n    function colorByType(tipo){return{academico:'#003399',examen:'#f59e0b',administrativo:'#198754',descanso:'#d63384',induccion:'#6c757d',recuperacion:'#7c3aed'}[tipo]||'#003399';}\n    const eventosData=[\n      evt('Toma de carga','2026-01-29','2026-01-31','administrativo','semestral','matutino','nuevo','','29 y 30 de enero de 2026'),evt('Plática de inducción','2026-02-10',null,'induccion','semestral','matutino','nuevo','','Martes 10 de febrero de 2026'),evt('Inicio de curso','2026-02-03',null,'academico','semestral','matutino','nuevo','','Martes 3 de febrero de 2026'),evt('Fin de curso','2026-06-05',null,'academico','semestral','matutino','nuevo','','Viernes 5 de junio de 2026'),evt('Exámenes ordinarios','2026-06-08','2026-06-13','examen','semestral','matutino','nuevo','','Del 8 al 12 de junio de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-06-15',null,'administrativo','semestral','matutino','nuevo','','Lunes 15 de junio de 2026'),evt('Exámenes extraordinarios','2026-06-15','2026-06-20','examen','semestral','matutino','nuevo','','Del 15 al 19 de junio de 2026'),evt('Día no laborable','2026-03-16',null,'descanso','semestral','matutino','nuevo','','16 de marzo de 2026'),evt('Día no laborable','2026-05-01',null,'descanso','semestral','matutino','nuevo','','1 de mayo de 2026'),evt('Día no laborable','2026-05-05',null,'descanso','semestral','matutino','nuevo','','5 de mayo de 2026'),evt('Vacaciones','2026-03-30','2026-04-11','descanso','semestral','matutino','nuevo','','Del 30 de marzo al 10 de abril'),evt('Evaluación de cursos por parte de alumnos','2026-05-25','2026-06-07','academico','semestral','matutino','nuevo','','Del 25 de mayo al 6 de junio'),evt('Semana del primer parcial','2026-03-09','2026-03-14','academico','semestral','matutino','nuevo','','Del 9 al 13 de marzo de 2026'),evt('Entrega actas primer parcial','2026-03-17',null,'administrativo','semestral','matutino','nuevo','','Martes 17 de marzo de 2026'),evt('Semana del segundo parcial','2026-05-04','2026-05-09','academico','semestral','matutino','nuevo','','Del 4 al 8 de mayo de 2026'),evt('Entrega actas segundo parcial','2026-05-11',null,'administrativo','semestral','matutino','nuevo','','Lunes 11 de mayo de 2026'),\n      evt('Toma de carga','2026-01-22','2026-01-27','administrativo','semestral','matutino','reingreso','','Del 22 al 26 de enero de 2026, según matrícula'),evt('Inicio de curso','2026-02-03',null,'academico','semestral','matutino','reingreso','','Martes 3 de febrero de 2026'),evt('Fin de curso','2026-06-05',null,'academico','semestral','matutino','reingreso','','Viernes 5 de junio de 2026'),evt('Exámenes ordinarios','2026-06-08','2026-06-13','examen','semestral','matutino','reingreso','','Del 8 al 12 de junio de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-06-15',null,'administrativo','semestral','matutino','reingreso','','Lunes 15 de junio de 2026'),evt('Exámenes extraordinarios','2026-06-15','2026-06-20','examen','semestral','matutino','reingreso','','Del 15 al 19 de junio de 2026'),evt('Día no laborable','2026-03-16',null,'descanso','semestral','matutino','reingreso','','16 de marzo de 2026'),evt('Día no laborable','2026-05-01',null,'descanso','semestral','matutino','reingreso','','1 de mayo de 2026'),evt('Día no laborable','2026-05-05',null,'descanso','semestral','matutino','reingreso','','5 de mayo de 2026'),evt('Vacaciones','2026-03-30','2026-04-11','descanso','semestral','matutino','reingreso','','Del 30 de marzo al 10 de abril'),evt('Evaluación de cursos por parte de alumnos','2026-05-25','2026-06-07','academico','semestral','matutino','reingreso','','Del 25 de mayo al 6 de junio'),evt('Semana del primer parcial','2026-03-09','2026-03-14','academico','semestral','matutino','reingreso','','Del 9 al 13 de marzo de 2026'),evt('Entrega actas primer parcial','2026-03-17',null,'administrativo','semestral','matutino','reingreso','','Martes 17 de marzo de 2026'),evt('Semana del segundo parcial','2026-05-04','2026-05-09','academico','semestral','matutino','reingreso','','Del 4 al 8 de mayo de 2026'),evt('Entrega actas segundo parcial','2026-05-11',null,'administrativo','semestral','matutino','reingreso','','Lunes 11 de mayo de 2026'),\n      evt('Toma de carga','2026-01-27',null,'administrativo','semestral','ejecutivo','general','1','27 de enero de 2026'),evt('Inicio de curso','2026-02-03',null,'academico','semestral','ejecutivo','general','1','Martes 3 de febrero de 2026'),evt('Fin de curso','2026-04-14',null,'academico','semestral','ejecutivo','general','1','Martes 14 de abril de 2026'),evt('Fin de curso','2026-04-16',null,'academico','semestral','ejecutivo','general','1','Jueves 16 de abril de 2026'),evt('Fin de curso','2026-04-20',null,'academico','semestral','ejecutivo','general','1','Lunes 20 de abril de 2026'),evt('Exámenes ordinarios','2026-04-14',null,'examen','semestral','ejecutivo','general','1','Martes 14 de abril de 2026'),evt('Exámenes ordinarios','2026-04-16',null,'examen','semestral','ejecutivo','general','1','Jueves 16 de abril de 2026'),evt('Exámenes ordinarios','2026-04-20',null,'examen','semestral','ejecutivo','general','1','Lunes 20 de abril de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-04-21',null,'administrativo','semestral','ejecutivo','general','1','Martes 21 de abril de 2026'),evt('Exámenes extraordinarios','2026-04-21','2026-04-28','examen','semestral','ejecutivo','general','1','Del 21 al 27 de abril de 2026'),evt('Día no laborable','2026-03-16',null,'descanso','semestral','ejecutivo','general','1','16 de marzo de 2026'),evt('Vacaciones','2026-03-30','2026-04-04','descanso','semestral','ejecutivo','general','1','Del 30 de marzo al 3 de abril de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-03-23','2026-03-29','academico','semestral','ejecutivo','general','1','Del 23 al 28 de marzo de 2026'),\n      evt('Toma de carga','2026-04-13','2026-04-18','administrativo','semestral','ejecutivo','general','2','Del 13 al 17 de abril (sólo revalidaciones y casos especiales)'),evt('Inicio de curso','2026-04-21',null,'academico','semestral','ejecutivo','general','2','Martes 21 de abril de 2026'),evt('Inicio de curso','2026-04-23',null,'academico','semestral','ejecutivo','general','2','Jueves 23 de abril de 2026'),evt('Inicio de curso','2026-04-27',null,'academico','semestral','ejecutivo','general','2','Lunes 27 de abril de 2026'),evt('Fin de curso','2026-06-25',null,'academico','semestral','ejecutivo','general','2','Jueves 25 de junio de 2026'),evt('Fin de curso','2026-06-29',null,'academico','semestral','ejecutivo','general','2','Lunes 29 de junio de 2026'),evt('Fin de curso','2026-06-30',null,'academico','semestral','ejecutivo','general','2','Martes 30 de junio de 2026'),evt('Exámenes ordinarios','2026-06-25',null,'examen','semestral','ejecutivo','general','2','Jueves 25 de junio de 2026'),evt('Exámenes ordinarios','2026-06-29',null,'examen','semestral','ejecutivo','general','2','Lunes 29 de junio de 2026'),evt('Exámenes ordinarios','2026-06-30',null,'examen','semestral','ejecutivo','general','2','Martes 30 de junio de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-07-01',null,'administrativo','semestral','ejecutivo','general','2','Miércoles 1 de julio de 2026'),evt('Exámenes extraordinarios','2026-07-01','2026-07-08','examen','semestral','ejecutivo','general','2','Del 1 al 7 de julio de 2026'),evt('Día no laborable','2026-05-05',null,'descanso','semestral','ejecutivo','general','2','5 de mayo de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-05-25','2026-06-07','academico','semestral','ejecutivo','general','2','Del 25 de mayo al 6 de junio de 2026'),\n      evt('Toma de carga','2026-01-28','2026-01-31','administrativo','semestral','sabatino','ambos','1','Del 28 al 30 de enero de 2026'),evt('Plática de inducción','2026-02-14',null,'induccion','semestral','sabatino','ambos','1','Sábado 14 de febrero (nuevo ingreso)'),evt('Inicio del módulo','2026-02-07',null,'academico','semestral','sabatino','ambos','1','Sábado 7 de febrero de 2026'),evt('Fin del módulo','2026-04-18',null,'academico','semestral','sabatino','ambos','1','Sábado 18 de abril de 2026'),evt('Exámenes ordinarios','2026-04-18',null,'examen','semestral','sabatino','ambos','1','Sábado 18 de abril de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-04-21',null,'administrativo','semestral','sabatino','ambos','1','Martes 21 de abril de 2026'),evt('Exámenes extraordinarios','2026-04-21','2026-04-28','examen','semestral','sabatino','ambos','1','Del 21 al 27 de abril de 2026'),evt('Vacaciones','2026-04-04',null,'descanso','semestral','sabatino','ambos','1','Sábado 4 de abril de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-03-23','2026-03-29','academico','semestral','sabatino','ambos','1','Del 23 al 28 de marzo de 2026'),\n      evt('Toma de carga','2026-04-20','2026-04-25','administrativo','semestral','sabatino','ambos','2','Del 20 al 24 de abril de 2026 (sólo revalidaciones y casos especiales)'),evt('Inicio del módulo','2026-04-25',null,'academico','semestral','sabatino','ambos','2','Sábado 25 de abril de 2026'),evt('Fin del módulo','2026-07-04',null,'academico','semestral','sabatino','ambos','2','Sábado 4 de julio de 2026'),evt('Exámenes ordinarios','2026-07-04',null,'examen','semestral','sabatino','ambos','2','Sábado 4 de julio de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-07-06',null,'administrativo','semestral','sabatino','ambos','2','Lunes 6 de julio de 2026'),evt('Exámenes extraordinarios','2026-07-06','2026-07-12','examen','semestral','sabatino','ambos','2','Del 6 al 11 de julio de 2026'),evt('Día no laborable','2026-05-02',null,'descanso','semestral','sabatino','ambos','2','Sábado 2 de mayo de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-05-25','2026-06-07','academico','semestral','sabatino','ambos','2','Del 25 de mayo al 6 de junio'),\n      evt('Toma de carga','2026-01-12',null,'administrativo','cuatrimestral','sabatino','general','1','12 de enero de 2026'),evt('Plática de inducción','2026-01-24',null,'induccion','cuatrimestral','sabatino','general','1','Sábado 24 de enero de 2026'),evt('Inicio del módulo','2026-01-24',null,'academico','cuatrimestral','sabatino','general','1','Sábado 24 de enero de 2026'),evt('Fin del módulo','2026-03-07',null,'academico','cuatrimestral','sabatino','general','1','Sábado 7 de marzo de 2026'),evt('Exámenes ordinarios','2026-03-07',null,'examen','cuatrimestral','sabatino','general','1','Sábado 7 de marzo de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-03-09',null,'administrativo','cuatrimestral','sabatino','general','1','Lunes 9 de marzo de 2026'),evt('Exámenes extraordinarios','2026-03-09','2026-03-15','examen','cuatrimestral','sabatino','general','1','Del 9 al 14 de marzo de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-02-28',null,'academico','cuatrimestral','sabatino','general','1','Sábado 28 de febrero de 2026'),\n      evt('Toma de carga','2026-03-12',null,'administrativo','cuatrimestral','sabatino','general','2','12 de marzo (sólo revalidaciones)'),evt('Toma de carga','2026-03-13',null,'administrativo','cuatrimestral','sabatino','general','2','13 de marzo (sólo revalidaciones)'),evt('Inicio del módulo','2026-03-14',null,'academico','cuatrimestral','sabatino','general','2','Sábado 14 de marzo de 2026'),evt('Fin del módulo','2026-05-09',null,'academico','cuatrimestral','sabatino','general','2','Sábado 9 de mayo de 2026'),evt('Exámenes ordinarios','2026-05-09',null,'examen','cuatrimestral','sabatino','general','2','Sábado 9 de mayo de 2026'),evt('Entrega máxima de actas con calificaciones de ordinarios','2026-05-11',null,'administrativo','cuatrimestral','sabatino','general','2','Lunes 11 de mayo de 2026'),evt('Exámenes extraordinarios','2026-05-11','2026-05-17','examen','cuatrimestral','sabatino','general','2','Del 11 al 16 de mayo de 2026'),evt('Día no laborable','2026-05-02',null,'descanso','cuatrimestral','sabatino','general','2','Sábado 2 de mayo de 2026'),evt('Evaluación de cursos por parte de alumnos','2026-05-09',null,'academico','cuatrimestral','sabatino','general','2','Sábado 9 de mayo de 2026'),\n      evt('Materia 1 · Sesión 1','2026-01-14',null,'academico','maestria','maestria','general','','14 de enero de 2026'),evt('Materia 1 · Sesión 2','2026-01-21',null,'academico','maestria','maestria','general','','21 de enero de 2026'),evt('Materia 1 · Sesión 3','2026-01-28',null,'academico','maestria','maestria','general','','28 de enero de 2026'),evt('Materia 1 · Sesión 4','2026-02-04',null,'academico','maestria','maestria','general','','4 de febrero de 2026'),evt('Materia 1 · Sesión 5','2026-02-11',null,'academico','maestria','maestria','general','','11 de febrero de 2026'),evt('Entrega de acta de calificaciones','2026-02-13',null,'administrativo','maestria','maestria','general','','13 de febrero de 2026'),evt('Materia 2 · Sesión 1','2026-02-18',null,'academico','maestria','maestria','general','','18 de febrero de 2026'),evt('Materia 2 · Sesión 2','2026-02-25',null,'academico','maestria','maestria','general','','25 de febrero de 2026'),evt('Materia 2 · Sesión 3','2026-03-04',null,'academico','maestria','maestria','general','','4 de marzo de 2026'),evt('Materia 2 · Sesión 4','2026-03-11',null,'academico','maestria','maestria','general','','11 de marzo de 2026'),evt('Materia 2 · Sesión 5','2026-03-18',null,'academico','maestria','maestria','general','','18 de marzo de 2026'),evt('Entrega de acta de calificaciones','2026-03-20',null,'administrativo','maestria','maestria','general','','20 de marzo de 2026'),evt('Materia 3 · Sesión 1','2026-03-25',null,'academico','maestria','maestria','general','','25 de marzo de 2026'),evt('Vacaciones Semana Santa','2026-04-01',null,'descanso','maestria','maestria','general','','1 de abril de 2026'),evt('Materia 3 · Sesión 2','2026-04-08',null,'academico','maestria','maestria','general','','8 de abril de 2026'),evt('Materia 3 · Sesión 3','2026-04-15',null,'academico','maestria','maestria','general','','15 de abril de 2026'),evt('Materia 3 · Sesión 4','2026-04-22',null,'academico','maestria','maestria','general','','22 de abril de 2026'),evt('Entrega de acta de calificaciones','2026-04-24',null,'administrativo','maestria','maestria','general','','24 de abril de 2026'),evt('Semana de recuperación','2026-04-29',null,'recuperacion','maestria','maestria','general','','29 de abril de 2026'),evt('Inicio siguiente cuatrimestre','2026-05-06',null,'academico','maestria','maestria','general','','6 de mayo de 2026')\n    ];\n    const modalidadEl=document.getElementById('modalidad'),turnoEl=document.getElementById('turnoPrograma'),grupoEl=document.getElementById('grupo'),moduloEl=document.getElementById('modulo'),btnConsultar=document.getElementById('btnConsultar'),btnLimpiar=document.getElementById('btnLimpiar'),resultSection=document.getElementById('resultSection'),emptyState=document.getElementById('emptyState'),selectionText=document.getElementById('selectionText'),summaryChips=document.getElementById('summaryChips'),infoBox=document.getElementById('infoBox'),eventModal=document.getElementById('eventModal'),closeModal=document.getElementById('closeModal'),modalTitle=document.getElementById('modalTitle'),modalDate=document.getElementById('modalDate'),modalMeta=document.getElementById('modalMeta'),modalNote=document.getElementById('modalNote'),googleCalendarLink=document.getElementById('googleCalendarLink'),btnDescargarIcs=document.getElementById('btnDescargarIcs'),icsHelp=document.getElementById('icsHelp');\n    let currentFilteredEvents=[];\n    let calendar=null;\n    document.addEventListener('DOMContentLoaded',()=>{initCalendar();modalidadEl.addEventListener('change',handleModalidadChange);turnoEl.addEventListener('change',handleTurnoChange);grupoEl.addEventListener('change',handleGrupoChange);btnConsultar.addEventListener('click',handleConsultar);btnLimpiar.addEventListener('click',handleLimpiar);btnDescargarIcs.addEventListener('click',downloadCurrentIcs);closeModal.addEventListener('click',closeEventModal);eventModal.addEventListener('click',e=>{if(e.target===eventModal)closeEventModal();});});\n    function initCalendar(){calendar=new FullCalendar.Calendar(document.getElementById('calendar'),{locale:'es',initialView:window.innerWidth < 768 ? 'listMonth' : 'dayGridMonth',initialDate:'2026-03-01',height:'auto',headerToolbar:{left:'prev,next today',center:'title',right:'dayGridMonth,listMonth'},buttonText:{today:'Hoy',month:'Mes',list:'Lista'},events:[],eventClick:function(info){const ev=info.event;modalTitle.textContent=ev.title;modalDate.textContent='Fecha: '+(ev.extendedProps.displayDate||formatEventDate(ev.start,ev.end));modalMeta.textContent='Categoría: '+labelTipo(ev.extendedProps.tipo)+' · '+buildMetaText(ev.extendedProps);modalNote.textContent=ev.extendedProps.note||'';googleCalendarLink.href=buildGoogleCalendarUrl(ev);eventModal.style.display='flex';}});calendar.render();window.addEventListener('resize',()=>{const desired=window.innerWidth < 768 ? 'listMonth' : 'dayGridMonth';if(calendar.view.type!==desired)calendar.changeView(desired);});}\n    function handleModalidadChange(){const modalidad=modalidadEl.value;turnoEl.innerHTML='';grupoEl.innerHTML='';moduloEl.innerHTML='';if(!modalidad){turnoEl.innerHTML='<option value=\"\">Selecciona primero una modalidad</option>';turnoEl.disabled=true;grupoEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';grupoEl.disabled=true;moduloEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';moduloEl.disabled=true;return;}turnoEl.disabled=false;turnoEl.innerHTML='<option value=\"\">Selecciona una opción</option>';optionsConfig[modalidad].turnos.forEach(item=>{const opt=document.createElement('option');opt.value=item.value;opt.textContent=item.label;turnoEl.appendChild(opt);});grupoEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';grupoEl.disabled=true;moduloEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';moduloEl.disabled=true;}\n    function handleTurnoChange(){const key=`${modalidadEl.value}|${turnoEl.value}`,grupos=gruposConfig[key]||[];grupoEl.innerHTML='';moduloEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';moduloEl.disabled=true;if(!turnoEl.value){grupoEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';grupoEl.disabled=true;return;}grupoEl.disabled=false;grupoEl.innerHTML='<option value=\"\">Selecciona una opción</option>';grupos.forEach(item=>{const opt=document.createElement('option');opt.value=item.value;opt.textContent=item.label;grupoEl.appendChild(opt);});}\n    function handleGrupoChange(){const key=`${modalidadEl.value}|${turnoEl.value}|${grupoEl.value}`,modulos=modulosConfig[key]||[];moduloEl.innerHTML='';if(!grupoEl.value){moduloEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';moduloEl.disabled=true;return;}if(modulos.length===0){moduloEl.innerHTML='<option value=\"\">No aplica</option>';moduloEl.disabled=true;return;}moduloEl.disabled=false;moduloEl.innerHTML='<option value=\"\">Selecciona una opción</option>';modulos.forEach(item=>{const opt=document.createElement('option');opt.value=item.value;opt.textContent=item.label;moduloEl.appendChild(opt);});}\n    function handleConsultar(){const modalidad=modalidadEl.value,turno=turnoEl.value,grupo=grupoEl.disabled ? inferGrupoWhenDisabled(modalidad,turno):grupoEl.value,modulo=moduloEl.disabled ? '' : moduloEl.value;if(!modalidad){alert('Por favor, selecciona una modalidad.');return;}if(!turno){alert('Por favor, selecciona tu turno o programa.');return;}if(!grupo){alert('Por favor, selecciona un grupo.');return;}const requiereModulo=!moduloEl.disabled&&moduloEl.options.length>1;if(requiereModulo&&!modulo){alert('Por favor, selecciona un módulo.');return;}const filtrados=eventosData.filter(ev=>ev.extendedProps.modalidad===modalidad&&ev.extendedProps.turno===turno&&ev.extendedProps.grupo===grupo&&(modulo ? ev.extendedProps.modulo === modulo : !ev.extendedProps.modulo));currentFilteredEvents=filtrados;calendar.removeAllEvents();calendar.addEventSource(filtrados);btnDescargarIcs.style.display=filtrados.length ? 'inline-flex' : 'none';icsHelp.style.display=filtrados.length ? 'block' : 'none';resultSection.style.display='grid';emptyState.style.display='none';renderSummary(modalidad,turno,grupo,modulo);renderSelectionText(modalidad,turno,grupo,modulo,filtrados.length);renderInfoText(modalidad,turno,grupo,modulo);calendar.gotoDate(filtrados.length ? filtrados[0].start : '2026-03-01');}\n    function handleLimpiar(){modalidadEl.value='';turnoEl.innerHTML='<option value=\"\">Selecciona primero una modalidad</option>';turnoEl.disabled=true;grupoEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';grupoEl.disabled=true;moduloEl.innerHTML='<option value=\"\">Selecciona primero una opción</option>';moduloEl.disabled=true;summaryChips.innerHTML='';selectionText.innerHTML='Aún no has realizado una consulta.';infoBox.innerHTML='<h4>Información importante</h4><p>Selecciona tu calendario para ver indicaciones y observaciones relacionadas con tu programa.</p>';currentFilteredEvents=[];btnDescargarIcs.style.display='none';icsHelp.style.display='none';calendar.removeAllEvents();resultSection.style.display='none';emptyState.style.display='block';}\n    function renderSummary(modalidad,turno,grupo,modulo){const chips=[chip(labelModalidad(modalidad)),chip(labelTurno(turno)),chip(labelGrupo(grupo))];if(modulo)chips.push(chip('Módulo '+modulo));summaryChips.innerHTML=chips.join('');}\n    function renderSelectionText(modalidad,turno,grupo,modulo,count){let html=`<p><strong>Modalidad:</strong> ${labelModalidad(modalidad)}</p><p><strong>Turno / Programa:</strong> ${labelTurno(turno)}</p><p><strong>Grupo:</strong> ${labelGrupo(grupo)}</p>`;if(modulo)html+=`<p><strong>Módulo:</strong> ${modulo}</p>`;html+=`<p><strong>Fechas mostradas:</strong> ${count}</p>`;selectionText.innerHTML=html;}\n    function renderInfoText(modalidad,turno,grupo,modulo){const key=`${modalidad}|${turno}|${grupo}|${modulo}`,keyNoModulo=`${modalidad}|${turno}|${grupo}|`,content=infoTexts[key]||infoTexts[keyNoModulo]||'<p>No hay información adicional registrada para esta consulta.</p>';infoBox.innerHTML=`<h4>Información importante</h4>${content}`;}\n    function labelModalidad(v){return{semestral:'Semestral',cuatrimestral:'Cuatrimestral',maestria:'Maestría'}[v]||v;}function labelTurno(v){return{matutino:'Matutino',ejecutivo:'Ejecutivo',sabatino:'Sabatino',maestria:'Maestría'}[v]||v;}function labelGrupo(v){return{nuevo:'Nuevo ingreso',reingreso:'Reingreso',general:'General',ambos:'Nuevo ingreso y reingreso'}[v]||v;}function labelTipo(v){return{academico:'Actividades académicas',examen:'Exámenes',administrativo:'Procesos administrativos',descanso:'Descanso / Vacaciones',induccion:'Inducción',recuperacion:'Recuperación'}[v]||v;}function chip(text){return`<span class=\"sca-chip\">${text}</span>`;}function buildMetaText(props){const parts=[labelModalidad(props.modalidad),labelTurno(props.turno),labelGrupo(props.grupo)];if(props.modulo)parts.push('Módulo '+props.modulo);return parts.join(' · ');}function inferGrupoWhenDisabled(modalidad,turno){const grupos=gruposConfig[`${modalidad}|${turno}`]||[];return grupos.length === 1 ? grupos[0].value : '';}function formatEventDate(start,end){if(!start)return'';const s=start.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});if(!end)return s;const realEnd=new Date(end);realEnd.setDate(realEnd.getDate()-1);const e=realEnd.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});return`Del ${s} al ${e}`;}function closeEventModal(){eventModal.style.display='none';}\n    function toGoogleDate(date,isEnd=false){const d=new Date(date);if(isEnd){d.setDate(d.getDate()+1);}return d.toISOString().slice(0,10).replace(/-/g,'');}\n    function buildGoogleCalendarUrl(ev){const start=toGoogleDate(ev.start,false);let end;if(ev.end){const realEnd=new Date(ev.end);end=realEnd.toISOString().slice(0,10).replace(/-/g,'');}else{end=toGoogleDate(ev.start,true);}const details=[ev.extendedProps.displayDate||'',buildMetaText(ev.extendedProps),'Consulta generada desde el calendario académico DASC.'].filter(Boolean).join('\\n');const params=new URLSearchParams({action:'TEMPLATE',text:ev.title,dates:`${start}/${end}`,details,location:'DASC Instituto Tecnológico Universitario'});return`https://calendar.google.com/calendar/render${params.toString()}`;}\n\n    function downloadCurrentIcs(){\n      if(!currentFilteredEvents.length){\n        alert('Primero consulta un calendario.');\n        return;\n      }\n\n      const modalidad=labelModalidad(modalidadEl.value);\n      const turno=labelTurno(turnoEl.value);\n      const grupo=labelGrupo(grupoEl.disabled ? inferGrupoWhenDisabled(modalidadEl.value,turnoEl.value):grupoEl.value);\n      const modulo=moduloEl.disabled ? '' : moduloEl.value;\n      const nombreCalendario=['DASC',modalidad,turno,grupo,modulo ? ('Modulo '+modulo) : ''].filter(Boolean).join(' - ');\n      const ics=buildIcsCalendar(currentFilteredEvents,nombreCalendario);\n      const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});\n      const url=URL.createObjectURL(blob);\n      const a=document.createElement('a');\n      a.href=url;\n      a.download=slugify(nombreCalendario)+'.ics';\n      document.body.appendChild(a);\n      a.click();\n      document.body.removeChild(a);\n      URL.revokeObjectURL(url);\n    }\n\n    function buildIcsCalendar(events,calendarName){\n      const now=formatIcsDateTime(new Date());\n      const lines=[\n        'BEGIN:VCALENDAR',\n        'VERSION:2.0',\n        'PRODID:-//DASC//Calendario Academico//ES',\n        'CALSCALE:GREGORIAN',\n        'METHOD:PUBLISH',\n        'X-WR-CALNAME:'+escapeIcs(calendarName),\n        'X-WR-TIMEZONE:America/Mexico_City'\n      ];\n\n      events.forEach((ev,index)=>{\n        const start=formatIcsDateOnly(new Date(ev.start+'T00:00:00'));\n        const endDate=ev.end ? new Date(ev.end+'T00:00:00'):addDays(new Date(ev.start+'T00:00:00'),1);\n        const end=formatIcsDateOnly(endDate);\n        const meta=buildMetaText(ev.extendedProps);\n        const desc=[\n          ev.extendedProps.displayDate ? ('Fecha: '+ev.extendedProps.displayDate) : '',\n          'Categoría: '+labelTipo(ev.extendedProps.tipo),\n          meta,\n          ev.extendedProps.note||''\n        ].filter(Boolean).join('\\\\n');\n\n        lines.push(\n          'BEGIN:VEVENT',\n          'UID:dasc-'+ev.start+'-'+index+'@dasc.edu.mx',\n          'DTSTAMP:'+now,\n          'SUMMARY:'+escapeIcs(ev.title),\n          'DTSTART;VALUE=DATE:'+start,\n          'DTEND;VALUE=DATE:'+end,\n          'DESCRIPTION:'+escapeIcs(desc),\n          'LOCATION:'+escapeIcs('DASC Instituto Tecnológico Universitario'),\n          'END:VEVENT'\n        );\n      });\n\n      lines.push('END:VCALENDAR');\n      return lines.join('\\r\\n');\n    }\n\n    function formatIcsDateOnly(date){\n      const y=date.getFullYear();\n      const m=String(date.getMonth()+1).padStart(2,'0');\n      const d=String(date.getDate()).padStart(2,'0');\n      return `${y}${m}${d}`;\n    }\n\n    function formatIcsDateTime(date){\n      const y=date.getUTCFullYear();\n      const m=String(date.getUTCMonth()+1).padStart(2,'0');\n      const d=String(date.getUTCDate()).padStart(2,'0');\n      const h=String(date.getUTCHours()).padStart(2,'0');\n      const min=String(date.getUTCMinutes()).padStart(2,'0');\n      const sec=String(date.getUTCSeconds()).padStart(2,'0');\n      return `${y}${m}${d}T${h}${min}${sec}Z`;\n    }\n\n    function addDays(date,days){\n      const copy=new Date(date);\n      copy.setDate(copy.getDate()+days);\n      return copy;\n    }\n\n    function escapeIcs(text){\n      return String(text||'')\n        .replace(/\\\\/g,'\\\\\\\\')\n        .replace(/\\n/g,'\\\\n')\n        .replace(/,/g,'\\\\,')\n        .replace(/;/g,'\\\\;');\n    }\n\n    function slugify(text){\n      return String(text||'calendario-dasc')\n        .toLowerCase()\n        .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')\n        .replace(/[^a-z0-9]+/g,'-')\n        .replace(/(^-|-$)/g,'');\n    }\n\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "calendarios",
+    "title": "Calendarios académicos DASC 2026",
+    "intro": "Consulta el calendario académico 2026 por modalidad semestral, cuatrimestral y maestría. Última actualización: 15 de junio de 2026.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "capacitacion-empresas",
+    "title": "El siguiente reto de tu equipo.",
+    "intro": "Describe tus objetivos y prepara una consulta de capacitación para tu organización.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "comparar-carreras",
+    "title": "Compara tus opciones de carrera",
+    "intro": "Selecciona hasta tres programas. Contrasta sus planes y confirma con admisiones horarios, costos y próximo ingreso.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "comparar-sistemas-software",
+    "title": "Sistemas Computacionales o Ingeniería en Software",
+    "intro": "Compara la organización y las materias publicadas para preparar tu elección.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "consulta-calificaciones",
+    "title": "Consulta de calificaciones",
+    "intro": "Te estamos redirigiendo al sistema oficial.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "location.replace('https://dasc.edu.mx/integra/');",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "contacto",
+    "title": "Conversemos sobre tu siguiente paso.",
+    "intro": "Encuentra los canales de atención, conoce la ubicación del campus y prepara tu consulta.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n  document.addEventListener('DOMContentLoaded', function () {\n    const form = document.getElementById('dascContactoForm');\n\n    if (!form) return;\n\n    form.addEventListener('submit', function (e) {\n      e.preventDefault();\n\n      const nombre = document.getElementById('nombre').value.trim();\n      const celular = document.getElementById('celular').value.trim();\n      const correo = document.getElementById('correo').value.trim();\n      const programa = document.getElementById('programa').value.trim();\n      const mensaje = document.getElementById('mensaje').value.trim();\n\n      const texto =\n        `Hola DASC, quiero recibir información. Origen: página de contacto.\\n\\n` +\n        `Nombre: ${nombre}\\n` +\n        `Celular: ${celular}\\n` +\n        `Correo: ${correo || 'No proporcionado'}\\n` +\n        `Programa de interés: ${programa}\\n` +\n        `Mensaje: ${mensaje || 'Quiero asesoría personalizada.'}`;\n\n      if (window.gtag) {\n        gtag('event', 'submit_form_contacto_whatsapp', {\n          event_category: 'Contacto',\n          event_label: programa || 'Sin programa'\n        });\n      }\n\n      const url = `https://wa.me/5212223606438?text=${encodeURIComponent(texto)}`;\n      window.open(url, '_blank');\n    });\n  });\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "convocatoria-de-becas",
+    "title": "Becas SEP DASC 2026-2027",
+    "intro": "Consulta el estatus de la convocatoria de Becas SEP DASC 2026-2027, documentos de referencia y enlaces de validación.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "cookies",
+    "title": "Cookies y almacenamiento",
+    "intro": "Información sobre privacidad y almacenamiento de esta web DASC.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex,follow"
+  },
+  {
+    "slug": "curso-computacion-basica",
+    "title": "Desarrollo de habilidades básicas de computación",
+    "intro": "Aprende a utilizar herramientas esenciales de computación: documentos, hojas de cálculo, presentaciones y organización de información.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-excel-1",
+    "title": "Excel Nivel 1",
+    "intro": "Aprende Excel desde cero para gestionar datos, realizar cálculos básicos y crear reportes útiles para tu trabajo.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-excel-2",
+    "title": "Excel Nivel 2",
+    "intro": "Lleva tus habilidades al siguiente nivel con funciones, análisis de información y herramientas para mejorar tu productividad.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-excel-3",
+    "title": "Excel Nivel 3",
+    "intro": "Aprende a crear macros, automatizar tareas y utilizar conceptos de Visual Basic para optimizar procesos.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-ia-contenidos",
+    "title": "Inteligencia Artificial Aplicada a Contenidos",
+    "intro": "Descubre cómo usar herramientas de IA para generar textos, imágenes, videos e ideas aplicadas a proyectos reales.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-mantenimiento-pc",
+    "title": "Mantenimiento de PC Preventivo y Correctivo",
+    "intro": "Aprende a identificar componentes, realizar mantenimiento preventivo y diagnosticar fallas de hardware y periféricos.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-marketing-digital-pymes",
+    "title": "Marketing Digital y Redes Sociales para Emprendedores y PYMES",
+    "intro": "Aprende estrategias clave para mejorar tu presencia en línea, conectar con clientes y fortalecer tus oportunidades de venta.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-power-bi",
+    "title": "Power BI",
+    "intro": "Aprende a diseñar dashboards, reportes visuales e indicadores para analizar información y presentar resultados con claridad.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-powerpoint-ia",
+    "title": "Del Power Point a la AI",
+    "intro": "Aprende a integrar herramientas de inteligencia artificial y Canva para crear recursos didácticos y planeaciones innovadoras.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "curso-presentaciones-canva",
+    "title": "Presentaciones Profesionales con Canva",
+    "intro": "Aprende a crear presentaciones visuales, claras y profesionales para entornos académicos, laborales o comerciales.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/course-requests.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "diseno-interactivo",
+    "title": "Diseño Interactivo",
+    "intro": "Diseño de interfaces, animación y experiencias digitales.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "8 semestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "SE-SES/21/114/01/2881/2023/SIE"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#bf1bcc",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(() => {\n  const root = document.querySelector(\"#dasc-diseno-interactivo\");\n  if (!root) return;\n\n  const semesters = [\n    {\n      label: \"Primer semestre\",\n      title: \"Fundamentos creativos y tecnológicos\",\n      subjects: [\n        \"Introducción al diseño interactivo\",\n        \"Dibujo I\",\n        \"Diseño de algoritmos\",\n        \"Ingeniería para la creatividad\",\n        \"Teoría del diseño\",\n        \"Metodología de la investigación\",\n        \"Taller de lectura y redacción\"\n      ]\n    },\n    {\n      label: \"Segundo semestre\",\n      title: \"Narrativa, programación y animación inicial\",\n      subjects: [\n        \"Administración de proyectos\",\n        \"Dibujo II\",\n        \"Programación para el diseño\",\n        \"Guionismo\",\n        \"Historia del arte\",\n        \"Fundamentos de la animación\",\n        \"Inglés I\"\n      ]\n    },\n    {\n      label: \"Tercer semestre\",\n      title: \"Proyectos interactivos y representación digital\",\n      subjects: [\n        \"Proyecto interactivo I\",\n        \"Técnicas de representación digital\",\n        \"Programación de interactivos\",\n        \"Escultura\",\n        \"Fotografía artística\",\n        \"Tipografía\",\n        \"Inglés II\"\n      ]\n    },\n    {\n      label: \"Cuarto semestre\",\n      title: \"Modelado, fotografía y diseño sonoro\",\n      subjects: [\n        \"Proyecto interactivo II\",\n        \"Modelado 3D I\",\n        \"Arte y sociedad\",\n        \"Fotografía digital\",\n        \"Animación 2D\",\n        \"Diseño sonoro\",\n        \"Inglés III\",\n        \"Mercadotecnia\"\n      ]\n    },\n    {\n      label: \"Quinto semestre\",\n      title: \"Producción audiovisual y eventos interactivos\",\n      subjects: [\n        \"Escultura digital\",\n        \"Programación orientada a eventos\",\n        \"Producción de video digital\",\n        \"Animación 3D I\",\n        \"Ética profesional\",\n        \"Inglés IV\",\n        \"Doblaje y locución\"\n      ]\n    },\n    {\n      label: \"Sexto semestre\",\n      title: \"Videojuegos, efectos y visualización avanzada\",\n      subjects: [\n        \"Proyecto interactivo III\",\n        \"Investigación de mercados\",\n        \"Desarrollo de videojuegos\",\n        \"Efectos especiales\",\n        \"Animación 3D II\",\n        \"Modelado 3D II\",\n        \"Diseño de información visual\",\n        \"Expresión verbal en el ámbito profesional\"\n      ]\n    },\n    {\n      label: \"Séptimo semestre\",\n      title: \"Interfaces, móviles y ambientes virtuales\",\n      subjects: [\n        \"Seminario de tesis\",\n        \"Ambientes virtuales\",\n        \"Desarrollo de aplicaciones móviles\",\n        \"Captura de movimiento\",\n        \"Iluminación y render\",\n        \"Desarrollo de interfaces\",\n        \"Diseño de experiencia y usabilidad\"\n      ]\n    },\n    {\n      label: \"Octavo semestre\",\n      title: \"Proyecto final, web, marca y estrategia digital\",\n      subjects: [\n        \"Proyecto interactivo IV\",\n        \"Sostenibilidad y competitividad\",\n        \"Arquitectura y diseño para la web\",\n        \"Derecho para el diseño\",\n        \"Comportamiento organizacional\",\n        \"Interacción cognitiva\",\n        \"Marketing digital\",\n        \"Diseño de marca e imagen\"\n      ]\n    }\n  ];\n\n  const list = root.querySelector(\".dasc-di-subjects\");\n  const title = root.querySelector(\".dasc-di-semester-title\");\n  const label = root.querySelector(\".dasc-di-semester-label\");\n  const tabs = root.querySelectorAll(\".dasc-di-tab\");\n\n  function renderSemester(index) {\n    const semester = semesters[index];\n    if (!semester || !list || !title || !label) return;\n\n    label.textContent = semester.label;\n    title.textContent = semester.title;\n\n    list.innerHTML = semester.subjects\n      .map((subject) => `<li>${subject}</li>`)\n      .join(\"\");\n\n    tabs.forEach((tab, tabIndex) => {\n      const active = tabIndex === index;\n      tab.classList.toggle(\"active\", active);\n      tab.setAttribute(\"aria-selected\", String(active));\n    });\n  }\n\n  tabs.forEach((tab) => {\n    tab.addEventListener(\"click\", () => {\n      renderSemester(Number(tab.dataset.semester));\n    });\n  });\n\n  renderSemester(0);\n\n  const waLinks = root.querySelectorAll(\".dasc-di-wa-link\");\n\n  waLinks.forEach((link) => {\n    link.addEventListener(\"click\", () => {\n      if (typeof window.gtag === \"function\") {\n        window.gtag(\"event\", \"click_whatsapp\", {\n          programa: \"diseno_interactivo\",\n          origen: link.dataset.waOrigin || \"landing_diseno_interactivo\"\n        });\n      }\n    });\n  });\n\n  const form = root.querySelector(\".dasc-di-form\");\n\n  if (form) {\n    form.addEventListener(\"submit\", (event) => {\n      event.preventDefault();\n\n      const data = new FormData(form);\n\n      const message = encodeURIComponent(\n        `Hola, quiero informes de Diseño Interactivo 🌐🎯.\\n\\nNombre: ${data.get(\"nombre\")}\\nCorreo: ${data.get(\"email\")}\\nCelular: ${data.get(\"telefono\")}\\nMensaje: ${data.get(\"mensaje\")}`\n      );\n\n      if (typeof window.gtag === \"function\") {\n        window.gtag(\"event\", \"click_whatsapp\", {\n          programa: \"diseno_interactivo\",\n          origen: \"formulario_landing_diseno_interactivo\"\n        });\n      }\n\n      window.open(\n        `https://wa.me/5212223606438?text=${message}`,\n        \"_blank\",\n        \"noopener,noreferrer\"\n      );\n    });\n  }\n})();\n\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "educacion-continua",
+    "title": "Nuevas habilidades. Más posibilidades.",
+    "intro": "Explora cursos de tecnología, productividad, diseño y negocios, o consulta capacitación para tu equipo.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n    (function(){\n      const filters = document.querySelectorAll('.dasc-ec-filter');\n      const cards = document.querySelectorAll('.dasc-ec-course-card');\n\n      filters.forEach(function(filter){\n        filter.addEventListener('click', function(){\n          const selected = this.getAttribute('data-filter');\n\n          filters.forEach(function(btn){\n            btn.classList.remove('active');\n          });\n\n          this.classList.add('active');\n\n          cards.forEach(function(card){\n            const category = card.getAttribute('data-category');\n\n            if(selected === 'all' || selected === category){\n              card.style.display = 'flex';\n            }else{\n              card.style.display = 'none';\n            }\n          });\n        });\n      });\n\n      const faqItems = document.querySelectorAll('.dasc-ec-faq-item');\n\n      faqItems.forEach(function(item){\n        const btn = item.querySelector('.dasc-ec-faq-question');\n\n        btn.addEventListener('click', function(){\n          item.classList.toggle('active');\n        });\n      });\n    })();\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "estudia-mientras-trabajas",
+    "title": "Conecta tus estudios con tu siguiente etapa.",
+    "intro": "Explora la modalidad y confirma horarios, prácticas y condiciones antes de elegir.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n    document.addEventListener('DOMContentLoaded', function () {\n\n      var faqItems = document.querySelectorAll('.dasc-hyflex-faq-item');\n\n      faqItems.forEach(function (item) {\n        var btn = item.querySelector('.dasc-hyflex-faq-question');\n        var answer = item.querySelector('.dasc-hyflex-faq-answer');\n\n        btn.addEventListener('click', function () {\n          var isActive = item.classList.contains('active');\n\n          faqItems.forEach(function (otherItem) {\n            var otherAnswer = otherItem.querySelector('.dasc-hyflex-faq-answer');\n            otherItem.classList.remove('active');\n            otherAnswer.style.maxHeight = null;\n          });\n\n          if (!isActive) {\n            item.classList.add('active');\n            answer.style.maxHeight = answer.scrollHeight + 'px';\n          }\n        });\n      });\n\n\n      var form = document.getElementById('dascHyflexForm');\n\n      if (form) {\n        form.addEventListener('submit', function (e) {\n          e.preventDefault();\n\n          var nombre = document.getElementById('hyflexNombre').value.trim();\n          var celular = document.getElementById('hyflexCelular').value.trim();\n          var correo = document.getElementById('hyflexCorreo').value.trim();\n          var oferta = document.getElementById('hyflexOferta').value.trim();\n          var mensaje = document.getElementById('hyflexMensaje').value.trim();\n\n          var texto = 'Hola DASC, quiero información sobre la modalidad HyFlex 🌐🎯%0A%0A' +\n            '*Nombre:* ' + encodeURIComponent(nombre) + '%0A' +\n            '*Celular:* ' + encodeURIComponent(celular) + '%0A' +\n            '*Correo:* ' + encodeURIComponent(correo || 'No proporcionado') + '%0A' +\n            '*Programa de interés:* ' + encodeURIComponent(oferta) + '%0A' +\n            '*Mensaje:* ' + encodeURIComponent(mensaje || 'Quiero que me orienten sobre la modalidad HyFlex.');\n\n          if (typeof gtag !== 'undefined') {\n            gtag('event', 'submit_form_hyflex_whatsapp');\n          }\n\n          window.open('https://wa.me/5212223606438?text=' + texto, '_blank');\n        });\n      }\n    });\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "ficha-carrera",
+    "title": "Una ficha para comparar y decidir",
+    "intro": "Ficha de carrera para compartir. Consulta información y prepara tu siguiente paso con admisiones DASC.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "ingenieria-en-software",
+    "title": "Ingeniería en Software",
+    "intro": "Desarrollo de aplicaciones, pruebas y calidad de software.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "8 semestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "SE-SES/21/114/01/2886/2023/SIE"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#c12f28",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"ingenieria-en-software\";\n  const PROGRAM_NAME = \"Ingeniería en Software\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n      if (message) link.href = buildWhatsAppUrl(message);\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupTabs() {\n    const tabsWrapper = document.querySelector(\"[data-tabs]\");\n    if (!tabsWrapper) return;\n\n    const tabButtons = Array.from(tabsWrapper.querySelectorAll(\"[data-tab]\"));\n    const panels = Array.from(tabsWrapper.querySelectorAll(\".dasc-panel\"));\n\n    function activateTab(button) {\n      const targetPanel = document.getElementById(button.dataset.tab);\n      if (!targetPanel) return;\n\n      tabButtons.forEach((tab) => {\n        const isActive = tab === button;\n        tab.classList.toggle(\"is-active\", isActive);\n        tab.setAttribute(\"aria-selected\", isActive ? \"true\" : \"false\");\n        tab.setAttribute(\"tabindex\", isActive ? \"0\" : \"-1\");\n      });\n\n      panels.forEach((panel) => {\n        const isActive = panel === targetPanel;\n        panel.classList.toggle(\"is-active\", isActive);\n        panel.hidden = !isActive;\n      });\n    }\n\n    tabButtons.forEach((button, index) => {\n      button.addEventListener(\"click\", () => activateTab(button));\n      button.addEventListener(\"keydown\", (event) => {\n        if (![\"ArrowRight\", \"ArrowLeft\", \"Home\", \"End\"].includes(event.key)) return;\n        event.preventDefault();\n\n        let nextIndex = index;\n        if (event.key === \"ArrowRight\") nextIndex = (index + 1) % tabButtons.length;\n        if (event.key === \"ArrowLeft\") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;\n        if (event.key === \"Home\") nextIndex = 0;\n        if (event.key === \"End\") nextIndex = tabButtons.length - 1;\n\n        tabButtons[nextIndex].focus();\n        activateTab(tabButtons[nextIndex]);\n      });\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", (event) => {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const mensaje = String(formData.get(\"mensaje\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de ${PROGRAM_NAME} 🌐🎯.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Correo: ${correo}`,\n        `Celular: ${celular}`,\n        mensaje ? `Mensaje: ${mensaje}` : \"Mensaje: Quiero conocer costos, horarios, becas y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", () => {\n    setupWhatsAppLinks();\n    setupTabs();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "ingenieria-industrial",
+    "title": "Ingeniería Industrial",
+    "intro": "Procesos productivos, calidad, logística y mejora continua.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "8 semestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "SE-SES/21/114/01/2887/2023/SIE"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#969596",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"ingenieria-industrial\";\n  const PROGRAM_NAME = \"Ingeniería Industrial\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    const links = document.querySelectorAll(\".js-wa-link\");\n\n    links.forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n\n      if (message) {\n        link.href = buildWhatsAppUrl(message);\n      }\n\n      link.addEventListener(\"click\", () => {\n        trackWhatsApp(origin);\n      });\n    });\n  }\n\n  function setupTabs() {\n    const tabsWrapper = document.querySelector(\"[data-tabs]\");\n    if (!tabsWrapper) return;\n\n    const tabButtons = Array.from(tabsWrapper.querySelectorAll(\"[data-tab]\"));\n    const panels = Array.from(tabsWrapper.querySelectorAll(\".dasc-panel\"));\n\n    function activateTab(button) {\n      const targetId = button.dataset.tab;\n      const targetPanel = document.getElementById(targetId);\n      if (!targetPanel) return;\n\n      tabButtons.forEach((tab) => {\n        const isActive = tab === button;\n        tab.classList.toggle(\"is-active\", isActive);\n        tab.setAttribute(\"aria-selected\", isActive ? \"true\" : \"false\");\n        tab.setAttribute(\"tabindex\", isActive ? \"0\" : \"-1\");\n      });\n\n      panels.forEach((panel) => {\n        const isActive = panel === targetPanel;\n        panel.classList.toggle(\"is-active\", isActive);\n        panel.hidden = !isActive;\n      });\n    }\n\n    tabButtons.forEach((button, index) => {\n      button.addEventListener(\"click\", () => activateTab(button));\n\n      button.addEventListener(\"keydown\", (event) => {\n        const key = event.key;\n        if (![\"ArrowRight\", \"ArrowLeft\", \"Home\", \"End\"].includes(key)) return;\n\n        event.preventDefault();\n\n        let nextIndex = index;\n        if (key === \"ArrowRight\") nextIndex = (index + 1) % tabButtons.length;\n        if (key === \"ArrowLeft\") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;\n        if (key === \"Home\") nextIndex = 0;\n        if (key === \"End\") nextIndex = tabButtons.length - 1;\n\n        tabButtons[nextIndex].focus();\n        activateTab(tabButtons[nextIndex]);\n      });\n    });\n\n    const activeButton = tabButtons.find((button) => button.classList.contains(\"is-active\") || button.getAttribute(\"aria-selected\") === \"true\") || tabButtons[0];\n    activateTab(activeButton);\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", (event) => {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const mensaje = String(formData.get(\"mensaje\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de ${PROGRAM_NAME} 🌐🎯.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Correo: ${correo}`,\n        `Celular: ${celular}`,\n        mensaje ? `Mensaje: ${mensaje}` : \"Mensaje: Quiero conocer costos, horarios, becas y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", () => {\n    setupWhatsAppLinks();\n    setupTabs();\n    setupLeadForm();\n  });\n})();\n\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "ingenierias",
+    "title": "Ingenierías",
+    "intro": "Programas para resolver problemas, crear soluciones y transformar procesos.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "licenciaturas",
+    "title": "Licenciaturas",
+    "intro": "Programas para iniciar tu formación profesional con enfoque práctico y tecnológico.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "maestria-en-administracion",
+    "title": "Maestría en Administración",
+    "intro": "Dirección de organizaciones, decisiones financieras y gestión de equipos.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "Consulta la duración del plan vigente con admisiones."
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "SEP-SES/21/114/01/2238/2018"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Desarrollo profesional"
+      }
+    ],
+    "accent": "#a17d36",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"maestria-administracion\";\n  const PROGRAM_NAME = \"Maestría en Administración\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n\n      if (message) {\n        link.href = buildWhatsAppUrl(message);\n      }\n\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", function (event) {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const licenciatura = String(formData.get(\"licenciatura\") || \"\").trim();\n      const area = String(formData.get(\"area\") || \"\").trim();\n      const objetivo = String(formData.get(\"objetivo\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de la ${PROGRAM_NAME}.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Celular: ${celular}`,\n        `Correo: ${correo}`,\n        `Licenciatura de origen: ${licenciatura}`,\n        `Área actual: ${area}`,\n        objetivo ? `Objetivo profesional: ${objetivo}` : \"Objetivo profesional: Quiero conocer requisitos, horarios, costos y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario-posgrado\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", function () {\n    setupWhatsAppLinks();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "maestria-en-calidad-y-productividad",
+    "title": "Maestría en Calidad y Productividad",
+    "intro": "Diagnóstico de procesos, gestión de calidad y evaluación de mejoras.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "Consulta la duración del plan vigente con admisiones."
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "20242492"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Desarrollo profesional"
+      }
+    ],
+    "accent": "#028d39",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"maestria-calidad-productividad\";\n  const PROGRAM_NAME = \"Maestría en Calidad y Productividad\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n\n      if (message) {\n        link.href = buildWhatsAppUrl(message);\n      }\n\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", function (event) {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const licenciatura = String(formData.get(\"licenciatura\") || \"\").trim();\n      const area = String(formData.get(\"area\") || \"\").trim();\n      const objetivo = String(formData.get(\"objetivo\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de la ${PROGRAM_NAME}.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Celular: ${celular}`,\n        `Correo: ${correo}`,\n        `Licenciatura de origen: ${licenciatura}`,\n        `Área actual: ${area}`,\n        objetivo ? `Objetivo profesional: ${objetivo}` : \"Objetivo profesional: Quiero conocer requisitos, horarios, costos y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario-posgrado\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", function () {\n    setupWhatsAppLinks();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "maestria-en-innovacion-y-gestion-de-proyectos-de-ti",
+    "title": "Maestría en Innovación y Gestión de Proyectos de TI",
+    "intro": "Dirección de proyectos tecnológicos, innovación y alineación con el negocio.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "Consulta la duración del plan vigente con admisiones."
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "20242489"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Desarrollo profesional"
+      }
+    ],
+    "accent": "#425e9d",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"maestria-innovacion-gestion-proyectos-ti\";\n  const PROGRAM_NAME = \"Maestría en Innovación y Gestión de Proyectos de TI\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n\n      if (message) {\n        link.href = buildWhatsAppUrl(message);\n      }\n\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", function (event) {\n      event.preventDefault();\n\n      const formData = new FormData(form);\n\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const licenciatura = String(formData.get(\"licenciatura\") || \"\").trim();\n      const area = String(formData.get(\"area\") || \"\").trim();\n      const objetivo = String(formData.get(\"objetivo\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de la ${PROGRAM_NAME}.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Celular: ${celular}`,\n        `Correo: ${correo}`,\n        `Licenciatura de origen: ${licenciatura}`,\n        `Área actual: ${area}`,\n        objetivo ? `Objetivo profesional: ${objetivo}` : \"Objetivo profesional: Quiero conocer requisitos, horarios, costos y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario-posgrado\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", function () {\n    setupWhatsAppLinks();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "maestrias",
+    "title": "Maestrías",
+    "intro": "Programas para profesionistas que buscan crecer, dirigir proyectos y mejorar resultados.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "mercadotecnia-digital",
+    "title": "Mercadotecnia Digital",
+    "intro": "Estrategia de marca, comunicación y mercadotecnia digital.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "9 cuatrimestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "20242491"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#49b69f",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n(function () {\n  \"use strict\";\n\n  const PROGRAM_SLUG = \"mercadotecnia-digital\";\n  const PROGRAM_NAME = \"Mercadotecnia Digital\";\n  const WHATSAPP_NUMBER = \"5212223606438\";\n\n  function encodeMessage(message) {\n    return encodeURIComponent(message);\n  }\n\n  function buildWhatsAppUrl(message) {\n    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n  }\n\n  function trackWhatsApp(origin) {\n    if (typeof window.gtag === \"function\") {\n      window.gtag(\"event\", \"click_whatsapp\", {\n        programa: PROGRAM_SLUG,\n        origen: origin || \"sin-origen\"\n      });\n    }\n  }\n\n  function setupWhatsAppLinks() {\n    document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n      const message = link.dataset.message;\n      const origin = link.dataset.origin || \"whatsapp-link\";\n      if (message) link.href = buildWhatsAppUrl(message);\n      link.addEventListener(\"click\", () => trackWhatsApp(origin));\n    });\n  }\n\n  function setupTabs() {\n    const tabsWrapper = document.querySelector(\"[data-tabs]\");\n    if (!tabsWrapper) return;\n\n    const tabButtons = Array.from(tabsWrapper.querySelectorAll(\"[data-tab]\"));\n    const panels = Array.from(tabsWrapper.querySelectorAll(\".dasc-panel\"));\n\n    function activateTab(button) {\n      const targetPanel = document.getElementById(button.dataset.tab);\n      if (!targetPanel) return;\n\n      tabButtons.forEach((tab) => {\n        const isActive = tab === button;\n        tab.classList.toggle(\"is-active\", isActive);\n        tab.setAttribute(\"aria-selected\", isActive ? \"true\" : \"false\");\n        tab.setAttribute(\"tabindex\", isActive ? \"0\" : \"-1\");\n      });\n\n      panels.forEach((panel) => {\n        const isActive = panel === targetPanel;\n        panel.classList.toggle(\"is-active\", isActive);\n        panel.hidden = !isActive;\n      });\n    }\n\n    tabButtons.forEach((button, index) => {\n      button.addEventListener(\"click\", () => activateTab(button));\n      button.addEventListener(\"keydown\", (event) => {\n        if (![\"ArrowRight\", \"ArrowLeft\", \"Home\", \"End\"].includes(event.key)) return;\n        event.preventDefault();\n        let nextIndex = index;\n        if (event.key === \"ArrowRight\") nextIndex = (index + 1) % tabButtons.length;\n        if (event.key === \"ArrowLeft\") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;\n        if (event.key === \"Home\") nextIndex = 0;\n        if (event.key === \"End\") nextIndex = tabButtons.length - 1;\n        tabButtons[nextIndex].focus();\n        activateTab(tabButtons[nextIndex]);\n      });\n    });\n  }\n\n  function setupLeadForm() {\n    const form = document.getElementById(\"leadForm\");\n    if (!form) return;\n\n    form.addEventListener(\"submit\", (event) => {\n      event.preventDefault();\n      const formData = new FormData(form);\n      const nombre = String(formData.get(\"nombre\") || \"\").trim();\n      const correo = String(formData.get(\"correo\") || \"\").trim();\n      const celular = String(formData.get(\"celular\") || \"\").trim();\n      const mensaje = String(formData.get(\"mensaje\") || \"\").trim();\n\n      const whatsappMessage = [\n        `Hola, quiero informes de ${PROGRAM_NAME} 🌐🎯.`,\n        \"\",\n        `Nombre: ${nombre}`,\n        `Correo: ${correo}`,\n        `Celular: ${celular}`,\n        mensaje ? `Mensaje: ${mensaje}` : \"Mensaje: Quiero conocer costos, horarios, becas y proceso de inscripción.\"\n      ].join(\"\\n\");\n\n      trackWhatsApp(\"formulario\");\n      window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n    });\n  }\n\n  document.addEventListener(\"DOMContentLoaded\", () => {\n    setupWhatsAppLinks();\n    setupTabs();\n    setupLeadForm();\n  });\n})();\n",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "modalidad-hyflex",
+    "title": "Una formación conectada con tu vida.",
+    "intro": "Conoce los formatos de participación y sus condiciones para organizar tu experiencia de estudio.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n    document.addEventListener('DOMContentLoaded', function () {\n\n      var faqItems = document.querySelectorAll('.dasc-hyflex-faq-item');\n\n      faqItems.forEach(function (item) {\n        var btn = item.querySelector('.dasc-hyflex-faq-question');\n        var answer = item.querySelector('.dasc-hyflex-faq-answer');\n\n        btn.addEventListener('click', function () {\n          var isActive = item.classList.contains('active');\n\n          faqItems.forEach(function (otherItem) {\n            var otherAnswer = otherItem.querySelector('.dasc-hyflex-faq-answer');\n            otherItem.classList.remove('active');\n            otherAnswer.style.maxHeight = null;\n          });\n\n          if (!isActive) {\n            item.classList.add('active');\n            answer.style.maxHeight = answer.scrollHeight + 'px';\n          }\n        });\n      });\n\n\n      var form = document.getElementById('dascHyflexForm');\n\n      if (form) {\n        form.addEventListener('submit', function (e) {\n          e.preventDefault();\n\n          var nombre = document.getElementById('hyflexNombre').value.trim();\n          var celular = document.getElementById('hyflexCelular').value.trim();\n          var correo = document.getElementById('hyflexCorreo').value.trim();\n          var oferta = document.getElementById('hyflexOferta').value.trim();\n          var mensaje = document.getElementById('hyflexMensaje').value.trim();\n\n          var texto = 'Hola DASC, quiero información sobre la modalidad HyFlex 🌐🎯%0A%0A' +\n            '*Nombre:* ' + encodeURIComponent(nombre) + '%0A' +\n            '*Celular:* ' + encodeURIComponent(celular) + '%0A' +\n            '*Correo:* ' + encodeURIComponent(correo || 'No proporcionado') + '%0A' +\n            '*Programa de interés:* ' + encodeURIComponent(oferta) + '%0A' +\n            '*Mensaje:* ' + encodeURIComponent(mensaje || 'Quiero que me orienten sobre la modalidad HyFlex.');\n\n          if (typeof gtag !== 'undefined') {\n            gtag('event', 'submit_form_hyflex_whatsapp');\n          }\n\n          window.open('https://wa.me/5212223606438?text=' + texto, '_blank');\n        });\n      }\n    });\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "nosotros",
+    "title": "Una comunidad que conecta talento y tecnología.",
+    "intro": "Conoce nuestra historia, principios y forma de acompañar tu desarrollo académico.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "oferta-educativa",
+    "title": "Encuentra tu próxima etapa.",
+    "intro": "Explora licenciaturas, ingenierías, maestrías y cursos. Compara enfoques y elige tu siguiente paso.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n    (function () {\n      const filterButtons = document.querySelectorAll('.dasc-filter-btn');\n      const cards = document.querySelectorAll('.dasc-program-card');\n\n      filterButtons.forEach(function (button) {\n        button.addEventListener('click', function () {\n          const filter = button.getAttribute('data-filter');\n\n          filterButtons.forEach(function (btn) {\n            btn.classList.remove('is-active');\n          });\n\n          button.classList.add('is-active');\n\n          if (typeof gtag === 'function') {\n            gtag('event', 'click_filtro_oferta', {\n              event_category: 'Oferta Educativa',\n              event_label: filter\n            });\n          }\n\n          cards.forEach(function (card) {\n            const category = card.getAttribute('data-category');\n\n            if (filter === 'all' || category === filter) {\n              card.classList.remove('dasc-hidden');\n            } else {\n              card.classList.add('dasc-hidden');\n            }\n          });\n        });\n      });\n    })();\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "privacidad-web",
+    "title": "Cómo usamos tus datos en esta web",
+    "intro": "Información sobre privacidad y almacenamiento de esta web DASC.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex,follow"
+  },
+  {
+    "slug": "reglamento",
+    "title": "Reglamento DASC",
+    "intro": "Consulta y descarga los reglamentos institucionales de DASC Instituto Tecnológico Universitario. Aquí encontrarás los documentos oficiales que orientan la vida académica y escolar de nuestra comunidad.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "sistemas-computacionales",
+    "title": "Sistemas Computacionales",
+    "intro": "Programación, redes e infraestructura tecnológica.",
+    "facts": [
+      {
+        "label": "Organización del plan",
+        "value": "9 cuatrimestres"
+      },
+      {
+        "label": "RVOE publicado",
+        "value": "20242490"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Formación universitaria"
+      }
+    ],
+    "accent": "#0099d6",
+    "scripts": [
+      {
+        "src": "",
+        "code": "\n    (function () {\n      \"use strict\";\n\n      const PROGRAM_SLUG = \"sistemas-computacionales\";\n      const PROGRAM_NAME = \"Sistemas Computacionales\";\n      const WHATSAPP_NUMBER = \"5212223606438\";\n\n      function encodeMessage(message) {\n        return encodeURIComponent(message);\n      }\n\n      function buildWhatsAppUrl(message) {\n        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeMessage(message)}`;\n      }\n\n      function trackWhatsApp(origin) {\n        if (typeof window.gtag === \"function\") {\n          window.gtag(\"event\", \"click_whatsapp\", {\n            programa: PROGRAM_SLUG,\n            origen: origin || \"sin-origen\"\n          });\n        }\n      }\n\n      function setupWhatsAppLinks() {\n        document.querySelectorAll(\".js-wa-link\").forEach((link) => {\n          const message = link.dataset.message;\n          const origin = link.dataset.origin || \"whatsapp-link\";\n\n          if (message) {\n            link.href = buildWhatsAppUrl(message);\n          }\n\n          link.addEventListener(\"click\", () => trackWhatsApp(origin));\n        });\n      }\n\n      function setupTabs() {\n        const tabsWrapper = document.querySelector(\"[data-tabs]\");\n        if (!tabsWrapper) return;\n\n        const tabButtons = Array.from(tabsWrapper.querySelectorAll(\"[data-tab]\"));\n        const panels = Array.from(tabsWrapper.querySelectorAll(\".dasc-panel\"));\n\n        function activateTab(button) {\n          const targetPanel = document.getElementById(button.dataset.tab);\n          if (!targetPanel) return;\n\n          tabButtons.forEach((tab) => {\n            const isActive = tab === button;\n            tab.classList.toggle(\"is-active\", isActive);\n            tab.setAttribute(\"aria-selected\", isActive ? \"true\" : \"false\");\n            tab.setAttribute(\"tabindex\", isActive ? \"0\" : \"-1\");\n          });\n\n          panels.forEach((panel) => {\n            const isActive = panel === targetPanel;\n            panel.classList.toggle(\"is-active\", isActive);\n            panel.hidden = !isActive;\n          });\n        }\n\n        tabButtons.forEach((button, index) => {\n          button.addEventListener(\"click\", () => activateTab(button));\n\n          button.addEventListener(\"keydown\", (event) => {\n            if (![\"ArrowRight\", \"ArrowLeft\", \"Home\", \"End\"].includes(event.key)) return;\n\n            event.preventDefault();\n\n            let nextIndex = index;\n\n            if (event.key === \"ArrowRight\") nextIndex = (index + 1) % tabButtons.length;\n            if (event.key === \"ArrowLeft\") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;\n            if (event.key === \"Home\") nextIndex = 0;\n            if (event.key === \"End\") nextIndex = tabButtons.length - 1;\n\n            tabButtons[nextIndex].focus();\n            activateTab(tabButtons[nextIndex]);\n          });\n        });\n      }\n\n      function setupLeadForm() {\n        const form = document.getElementById(\"leadForm\");\n        if (!form) return;\n\n        form.addEventListener(\"submit\", (event) => {\n          event.preventDefault();\n\n          const formData = new FormData(form);\n          const nombre = String(formData.get(\"nombre\") || \"\").trim();\n          const correo = String(formData.get(\"correo\") || \"\").trim();\n          const celular = String(formData.get(\"celular\") || \"\").trim();\n          const mensaje = String(formData.get(\"mensaje\") || \"\").trim();\n\n          const whatsappMessage = [\n            `Hola, quiero informes de ${PROGRAM_NAME} 🌐🎯.`,\n            \"\",\n            `Nombre: ${nombre}`,\n            `Correo: ${correo}`,\n            `Celular: ${celular}`,\n            mensaje ? `Mensaje: ${mensaje}` : \"Mensaje: Quiero conocer costos, horarios, becas y proceso de inscripción.\"\n          ].join(\"\\n\");\n\n          trackWhatsApp(\"formulario\");\n          window.open(buildWhatsAppUrl(whatsappMessage), \"_blank\", \"noopener\");\n        });\n      }\n\n      document.addEventListener(\"DOMContentLoaded\", () => {\n        setupWhatsAppLinks();\n        setupTabs();\n        setupLeadForm();\n      });\n    })();\n  ",
+        "type": ""
+      },
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell program-palette",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "sitemap",
+    "title": "Mapa del sitio.",
+    "intro": "Todas las páginas de la nueva web DASC.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "test-vocacional",
+    "title": "Descubre posibilidades para tu futuro.",
+    "intro": "Explora tus intereses y encuentra carreras para investigar. El cuestionario es una orientación inicial, no un diagnóstico.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "js/site.js?v=20261111",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admisiones-config.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/vocacional-demo-engine.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/vocacional-abierto.js?v=2",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/admissions-tools.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/tech-campus.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/experience.js?v=20261112",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  },
+  {
+    "slug": "orientador-puebla",
+    "title": "Encuentra rutas de estudio con datos, no con presion.",
+    "intro": "Orientador vocacional neutral para explorar carreras de nivel superior en Puebla capital según habilidades, aprendizaje, motivación y futuro aspiracional.",
+    "facts": [],
+    "accent": "#003399",
+    "scripts": [
+      {
+        "src": "orientador-puebla/js/orientador.js",
+        "code": "",
+        "type": ""
+      },
+      {
+        "src": "js/site.js",
+        "code": "",
+        "type": ""
+      }
+    ],
+    "bodyClass": "dasc-shell",
+    "robots": "noindex, follow"
+  }
+]

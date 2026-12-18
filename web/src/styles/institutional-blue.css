@@ -1,0 +1,41 @@
+/* Institutional pages use DASC blue; each program sets its own accessible palette. */
+:root{--surface-page:#003399;--surface-section:#003399;--surface-panel:#072b76;--surface-raised:#123f97;--text-muted:#c4d8fa;--text-link:#d8eaff;--control-border:#91afe5;background:#003399}
+body{background:var(--surface-page);--brand-color:#003399;--hero-on:#ffffff}
+.navbar{background:rgba(0,51,153,.97);border-bottom-color:#608bd0}
+.hero-shade{background:linear-gradient(90deg,rgba(0,51,153,.97),rgba(0,51,153,.9) 42%,rgba(0,51,153,.3)),linear-gradient(0deg,#003399,transparent 45%)}
+.hero h1 em,.hero .eyebrow,.hero-caption,.hero-facts{color:#e0ecff}
+.hero-caption{border-color:#759bd6}
+.interior-hero{background:var(--brand-color);border-color:var(--control-border)}
+.hyflex,.study-plan,.programs-section{background:var(--surface-page);border-color:var(--control-border)}
+.program-card,.program-facts,.hyflex-modes,.catalog-search,.plan-period{background:var(--surface-panel);border-color:var(--control-border)}
+.dropdown-panel{background:#072b76;border-color:#91afe5}
+.program-card:hover{background:#0b3588;border-color:var(--accent,#b3d4ff)}
+.section-heading p,.closing p,.hero-copy,.interior-hero p,.hyflex p,.hyflex-modes small,.program-card p,.program-meta,.program-bottom,.catalog-compare,.catalog-results p,.program-facts dt,.eyebrow,.mono{color:#d1e2fc}
+h2 span{color:#c7dcff}
+.filters button{color:#e0ecff}.filters button:hover,.filters .selected{background:#164aab;color:#fff;border-color:#91b1e7}
+.secondary{background:#073080;border-color:#a5c3f4;color:white}
+.primary{background:#fff;color:#003399;border-color:#fff}.primary:hover{background:#deebff;color:#003399}
+.nav-links>a.button.primary{color:#003399}
+.catalog-search input,.catalog-search button{color:#fff}.catalog-search input::placeholder{color:#d1e2fc}
+.catalog-results a,.text-link{color:#dfedff}.catalog-compare{border-color:#6084c0}
+.programs-section .catalog-results p{color:#d1e2fc}
+.decision-tools{border-color:#6d91cf}.decision-tools>a+a{border-color:#6d91cf}.decision-tools h2,.decision-tools p,.decision-tools .eyebrow,.decision-tools svg{color:#e0ecff}
+.mode{border-color:#5b82c1}.mode svg,.mode p,.mode h3{color:#e0ecff}
+footer{background:#05276e;border-color:#6d91cf}.footer-grid p,.footer-grid a:not(.brand),.footer-bottom{color:#d2e2ff}.footer-grid h2{color:white}.footer-bottom{border-color:#5e82bf}
+.comparison-tray{background:rgba(0,51,153,.98);border-color:#a0bced}.comparison-tray li{background:#0d3b96;border-color:#96b4e8}.comparison-tray button,.comparison-heading svg{color:white}
+.migrated-page.migrated-page section,.migrated-page .study-plan{background:var(--surface-page)!important}
+.migrated-page .plan-period,.migrated-page .external-video,.migrated-page .demo-facts>*,.migrated-page .dasc-di-advantages li{background:var(--surface-panel)!important}
+.migrated-page :is(section,article,aside,header,nav,details,form,fieldset,[class*="card"],[class*="panel"],[class*="wrap"],[class*="box"],[class*="item"],[class*="option"]){border-color:#779bdb!important}
+.migrated-page :is(button,[class*="btn"],[class*="button"]){background:#10429f!important;border-color:#a8c8ff!important;color:#fff!important}
+.migrated-page :is(input,select,textarea,option){background:var(--surface-panel)!important;color:#fff!important}
+.migrated-page :is(p,li,dd,small,span){color:#dbe8ff!important}
+.migrated-page :is(a,a span,a strong){color:#d9ecff!important}
+.privacy-banner,.privacy-dialog{background:#06286c!important;border-color:#a1bff0!important}
+.interior-hero .breadcrumbs,.interior-hero .breadcrumbs a,.interior-hero-grid>div>.eyebrow,.interior-hero h1,.interior-hero-grid>div>p,.interior-hero .hero-compare{color:var(--hero-on)!important}
+.interior-hero .primary{background:var(--hero-on);color:var(--brand-color);border-color:var(--hero-on)}
+.interior-hero .secondary{background:transparent;color:var(--hero-on);border-color:var(--hero-on)}
+.continuing-nav{display:flex!important;gap:8px;align-items:center;font-weight:700;color:white!important}
+body[data-program] .migrated-page :is(button,[class*="btn"],[class*="button"]){background:var(--brand-color)!important;color:var(--hero-on)!important;border-color:var(--control-border)!important}
+body[data-program] .migrated-page :is(button,[class*="btn"],[class*="button"]) :is(span,strong,b,i){color:var(--hero-on)!important}
+@media(max-width:1199px){.nav-links{background:#003399}.dropdown-panel{background:#072b76}}
+@media print{body,.migrated-page,.migrated-page *{background:white!important;color:#111!important}}

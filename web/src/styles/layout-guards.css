@@ -1,0 +1,18 @@
+/* Shared geometry for content imported from the static pages. */
+main,.interior-hero-grid>*,.hyflex-grid>*,.footer-grid>*{min-width:0}
+.whatsapp[data-control-overlap]{visibility:hidden;pointer-events:none}
+.interior-hero h1,.migrated-page :is(h2,h3,h4,p,li,dd){overflow-wrap:anywhere}
+html body .migrated-page .program-jump{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:stretch;padding-block:18px!important}
+html body .migrated-page .program-jump a{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0!important;padding:12px!important;line-height:1.5!important;white-space:normal;text-align:center}
+html body .migrated-page .decision-guide{padding-block:32px!important}
+html body .migrated-page .decision-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;margin-top:24px}
+html body .migrated-page .decision-grid article{padding:24px!important;border:1px solid var(--control-border)!important;border-radius:6px}
+html body .migrated-page .decision-grid h3{margin:0 0 12px!important}
+.migrated-page a:is([class*="btn"],[class*="button"]){display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;line-height:1.5}
+.migrated-page :is(.admission-actions,.dasc-actions,.dasc-ec-btns){display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+html body .migrated-page .dasc-data-strip{margin-top:0!important}
+html body .migrated-page #dasc-diseno-interactivo .dasc-di-work{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important}
+@media(max-width:1023px){html body .migrated-page #dasc-diseno-interactivo .dasc-di-work{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){html body .migrated-page #dasc-diseno-interactivo .dasc-di-work{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:1023px){html body .migrated-page .decision-grid{grid-template-columns:1fr!important}}
+@media(max-width:767px){html body .migrated-page .program-jump{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body .migrated-page .decision-grid article{padding:22px!important}}

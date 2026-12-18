@@ -1,0 +1,6 @@
+---
+import pages from '../data/pages.json';
+import InteriorPage from '../components/InteriorPage.astro';
+const page=pages.find(p=>p.slug==='404')!;
+---
+<InteriorPage page={page}/>

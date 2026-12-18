@@ -1,0 +1,29 @@
+
+  <div id="contenido" tabindex="-1" class="sca-wrap">
+    <section class="sca-header">
+      <h2>Consulta tu calendario académico</h2>
+      <p>Elige tu modalidad, turno o programa, grupo y módulo para ver únicamente las fechas que te corresponden. Después da clic en “Consultar calendario”.</p>
+    </section>
+    <section class="sca-card">
+      <h2>Selecciona tu calendario</h2>
+      <div class="sca-form-grid">
+        <div class="sca-field"><label for="modalidad">Modalidad</label><select id="modalidad"><option value="">Selecciona una modalidad</option><option value="semestral">Semestral</option><option value="cuatrimestral">Cuatrimestral</option><option value="maestria">Maestría</option></select></div>
+        <div class="sca-field"><label for="turnoPrograma">Turno / Programa</label><select id="turnoPrograma" disabled><option value="">Selecciona primero una modalidad</option></select></div>
+        <div class="sca-field"><label for="grupo">Grupo</label><select id="grupo" disabled><option value="">Selecciona primero una opción</option></select></div>
+        <div class="sca-field"><label for="modulo">Módulo</label><select id="modulo" disabled><option value="">Selecciona primero una opción</option></select></div>
+      </div>
+      <div class="sca-actions" style="margin-top:18px;"><button class="sca-btn sca-btn-primary" id="btnConsultar">Consultar calendario</button><button class="sca-btn sca-btn-secondary" id="btnLimpiar">Limpiar</button></div>
+    </section>
+    <section id="resultSection" class="sca-result">
+      <div class="sca-card"><div class="sca-summary" id="summaryChips"></div><div id="calendar"></div></div>
+      <aside><div class="sca-card">
+        <div class="sca-side-box"><h4>Tu selección</h4><div id="selectionText">Aún no has realizado una consulta.</div><button class="sca-btn sca-btn-primary sca-calendar-download" id="btnDescargarIcs" style="display:none;">Agregar todo el calendario</button><p class="sca-help-text" id="icsHelp" style="display:none;">Se descargará un archivo .ics. Ábrelo o impórtalo en Google Calendar para guardar todas las fechas de esta selección.</p></div>
+        <div class="sca-side-box"><h4>¿Qué significan los colores</h4><ul class="sca-legend"><li><span class="dot d-academico"></span>Actividades académicas</li><li><span class="dot d-examen"></span>Exámenes</li><li><span class="dot d-administrativo"></span>Procesos administrativos</li><li><span class="dot d-descanso"></span>Descanso / Vacaciones</li><li><span class="dot d-induccion"></span>Inducción</li><li><span class="dot d-recuperacion"></span>Recuperación</li></ul></div>
+        <div class="sca-side-box" id="infoBox"><h4>Información importante</h4><p>Selecciona tu calendario para ver indicaciones y observaciones relacionadas con tu programa.</p></div>
+        <div class="sca-side-box" id="pagoBox"><h4>Información de pagos</h4><ul><li><strong>Días 1, 2 y 3:</strong> 4% de descuento al pagar tu colegiatura del mes.</li><li><strong>Del 4 al 10:</strong> pago normal de colegiatura.</li><li><strong>Del 11 en adelante:</strong> se aplican recargos.</li></ul></div>
+      </div></aside>
+    </section>
+    <section id="emptyState" class="sca-card"><div class="sca-empty"><h3 style="margin-top:0;">Primero selecciona tu modalidad y programa</h3><p style="margin-bottom:0;">Después da clic en <strong>“Consultar calendario”</strong> para ver únicamente las fechas que te corresponden.</p></div></section>
+  </div>
+  <div class="sca-modal" id="eventModal"><div class="sca-modal-content"><button class="sca-modal-close" id="closeModal">×</button><h3 id="modalTitle">Detalle del evento</h3><p id="modalDate"></p><p id="modalMeta"></p><p id="modalNote"></p><a id="googleCalendarLink" class="sca-btn sca-btn-primary sca-google-link" href="#" target="_blank" rel="noopener noreferrer">Agregar a Google Calendar</a></div></div>
+  

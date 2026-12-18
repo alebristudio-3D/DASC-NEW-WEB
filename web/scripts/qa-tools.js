@@ -1,0 +1,34 @@
+async (page) => {
+ const result={};
+ await page.goto('http://127.0.0.1:4321/test-vocacional/',{waitUntil:'networkidle'});
+ await page.getByRole('button',{name:'Comenzar test',exact:true}).click();
+ const groups=await page.locator('[data-questions] fieldset').count();
+ for(let i=0;i<groups;i++)await page.locator('[data-questions] fieldset').nth(i).locator('input').first().check();
+ await page.getByRole('button',{name:'Continuar',exact:true}).click();
+ result.quizAdvanced=(await page.locator('[data-open-quiz]').innerText()).includes('Bloque 2');
+ await page.goto('http://127.0.0.1:4321/comparar-carreras/',{waitUntil:'networkidle'});
+ const options=page.locator('[data-comparison-options] input[type=checkbox]');
+ result.checkboxes=await options.count();
+ for(let i=0;i<3;i++)await options.nth(i).check();
+ await options.nth(3).click();
+ result.comparisonLimit=await options.nth(3).isChecked()===false;
+ result.comparisonColumns=await page.locator('[data-comparison] thead th').count();
+ await page.locator('[data-save-comparison]').click();
+ await page.reload({waitUntil:'networkidle'});
+ result.comparisonSaved=await page.locator('[data-comparison-options] input:checked').count()===3;
+ await page.locator('[data-clear-comparison]').click();
+ await page.goto('http://127.0.0.1:4321/orientador-puebla/',{waitUntil:'networkidle'});
+ await page.locator('[data-start]').click();
+ result.orientadorStarted=await page.locator('[data-question-panel] [data-scale-value]').count()>0;
+ await page.goto('http://127.0.0.1:4321/calendario-dasc-2026-completo/',{waitUntil:'networkidle'});
+ await page.locator('#modalidad').selectOption('semestral');
+ await page.locator('#turnoPrograma').selectOption('matutino');
+ await page.locator('#grupo').selectOption('nuevo');
+ await page.locator('#btnConsultar').click();
+ result.calendarEvents=await page.locator('.fc-event').count();
+ const downloadPromise=page.waitForEvent('download');
+ await page.locator('#btnDescargarIcs').click();
+ const download=await downloadPromise;
+ result.calendarDownload=download.suggestedFilename();
+ return result;
+}

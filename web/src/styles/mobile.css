@@ -1,0 +1,56 @@
+@media(max-width:1199px){
+ .mobile-toggle{width:44px;height:44px;min-width:44px;align-items:center;justify-content:center;touch-action:manipulation}
+ .nav-inner{gap:12px}.nav-inner>.brand{min-width:0}.nav-links{overscroll-behavior:contain;scrollbar-gutter:stable;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .nav-links>a,.nav-dropdown>summary,.dropdown-panel a{min-height:44px;display:flex;align-items:center;line-height:1.5}
+ .nav-dropdown>summary{padding-block:10px}.dropdown-panel a{padding-block:12px;overflow-wrap:anywhere}
+ body.nav-is-open{overflow:hidden}body.nav-is-open .comparison-tray,body.nav-is-open .whatsapp{visibility:hidden}
+ .nav-links.open{gap:12px}
+ .programs-section .comparison-tray{bottom:var(--privacy-height,0px)}
+ .whatsapp{bottom:calc(var(--privacy-height,0px) + 16px + env(safe-area-inset-bottom))}
+ .comparison-active .whatsapp{bottom:calc(var(--comparison-height,130px) + var(--privacy-height,0px) + 16px + env(safe-area-inset-bottom))}
+ body:has(form input:focus,form textarea:focus,form select:focus) .whatsapp{visibility:hidden}
+ html body .migrated-page .open-options label{min-height:44px;display:flex;align-items:center}
+ html body .migrated-page :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:16px!important;min-height:48px!important}
+ html body .migrated-page :is(button,[class*="btn"],[class*="button"],summary){min-height:44px!important}
+}
+@media(max-width:767px){
+ body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);padding-bottom:var(--privacy-height,0px)}
+ .container{width:calc(100% - 32px)}.navbar{padding-top:env(safe-area-inset-top);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ .brand{gap:8px}.brand small{padding-left:8px;font-size:10px;max-width:125px}.brand strong{font-size:30px}
+ .nav-links{top:calc(76px + env(safe-area-inset-top));max-height:calc(100dvh - 76px - env(safe-area-inset-top) - var(--privacy-height,0px));padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+ .hero{padding-top:calc(130px + env(safe-area-inset-top))}.interior-hero{padding-top:calc(115px + env(safe-area-inset-top))}
+ .actions{gap:12px}.actions>.button{min-height:48px}
+ html body .migrated-page .program-jump{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding-block:16px!important;align-items:stretch}
+ html body .migrated-page .program-jump a{display:flex!important;align-items:center;justify-content:center;min-height:48px!important;width:100%;margin:0!important;padding:12px 8px!important;line-height:1.5!important;text-align:center;overflow-wrap:normal;white-space:normal}
+ html body .migrated-page .decision-guide{padding-block:28px!important}
+ html body .migrated-page .decision-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:20px}
+ html body .migrated-page .decision-grid article{padding:22px!important;border:1px solid var(--control-border)!important;border-radius:6px}
+ html body .migrated-page .decision-grid h3{margin:0 0 12px!important}
+ .programs-section .catalog-search input{font-size:16px}.catalog-search button{min-width:44px;min-height:44px;align-items:center;justify-content:center;padding:8px}
+ .filters{gap:8px}.filters button{min-height:44px;padding:11px 13px;font-size:12px;touch-action:manipulation}
+ .catalog-compare{min-height:48px}.catalog-compare input{width:22px;height:22px;margin:0}
+ .program-card{padding:22px}.program-meta,.program-bottom{font-size:11px}.catalog-results p{font-size:12px}
+ html body .migrated-page :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:16px!important;min-height:48px!important;max-width:100%!important}
+ html body .migrated-page :is(button,[class*="btn"],[class*="button"],summary){min-height:44px!important;touch-action:manipulation}
+ html body .migrated-page details:not(.plan-period):not(.course-detail)>summary{padding-block:12px!important}
+ html body .migrated-page input:is([type=checkbox],[type=radio]){min-width:20px;width:20px;height:20px;min-height:20px!important;flex-shrink:0}
+ .study-plan-tools :is(button,a){min-height:44px;min-width:44px;justify-content:center}.study-plan-tools{flex-wrap:wrap}
+ .course-detail>summary{gap:12px}.course-detail>summary>div{min-width:0}.course-detail-body{padding-inline:12px}.course-detail-body .admission-card{padding:16px}
+ .course-detail-body input,.course-detail-body select,.course-detail-body textarea{font-size:16px!important}
+ .programs-section .comparison-tray{bottom:var(--privacy-height,0px);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+ .programs-section .comparison-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .programs-section .comparison-heading{grid-area:1/1;font-size:11px;gap:6px}
+ .programs-section .comparison-actions{grid-area:1/2;gap:4px}
+ .programs-section .comparison-tray ul{grid-area:2/1/3/-1;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;padding-bottom:3px;scrollbar-width:thin}
+ .programs-section .comparison-tray li{flex:0 0 auto;max-width:100%;gap:4px;padding:3px 3px 3px 10px}.programs-section .comparison-tray li span{max-width:190px;min-width:0}
+ .programs-section .comparison-tray button{width:44px;height:44px;flex-shrink:0}.programs-section .comparison-tray .button{min-height:44px;padding:10px 12px;gap:8px;font-size:12px}
+ .comparison-active{padding-bottom:calc(var(--comparison-height,130px) + var(--privacy-height,0px))}
+ .whatsapp{width:48px;height:48px;right:max(12px,env(safe-area-inset-right));bottom:calc(16px + var(--privacy-height,0px) + env(safe-area-inset-bottom))}
+ .comparison-active .whatsapp{bottom:calc(var(--comparison-height,130px) + var(--privacy-height,0px) + 16px + env(safe-area-inset-bottom))}
+ .privacy-banner{padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:55dvh;overscroll-behavior:contain}
+ .privacy-banner .privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.privacy-banner .privacy-actions button:last-child{grid-column:1/-1}
+ .privacy-banner .privacy-actions button{padding:10px 8px;line-height:1.5;min-height:44px}.privacy-dialog{width:calc(100% - 24px);max-height:85dvh}
+ .footer-bottom{padding-bottom:max(24px,env(safe-area-inset-bottom))}.footer-grid a{overflow-wrap:anywhere}
+}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.footer-grid h2{margin-bottom:12px}.footer-grid{gap:24px}.hero h1{font-size:40px}}
+@media(max-height:500px) and (max-width:1199px){.nav-links{max-height:calc(100dvh - 88px - var(--privacy-height,0px));padding-block:12px}.nav-links.open{gap:4px}.privacy-banner{max-height:55dvh;overflow-y:auto}.comparison-inner{flex-wrap:wrap;gap:8px}.comparison-tray ul{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.comparison-tray li{flex-shrink:0}}

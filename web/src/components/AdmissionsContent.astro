@@ -1,0 +1,24 @@
+---
+import {ArrowRight,Compass} from '@lucide/astro';
+import {url} from '../lib/urls';
+import {admissionIntents} from '../data/admissionIntents';
+---
+<section class="site-container admission-tools">
+ <div class="admission-grid"><article class="admission-card"><h2>1. Explora y compara</h2><p>Revisa el plan de estudios, la duración y el RVOE publicado. Si todavía estás explorando, empieza por tus intereses.</p><a href={url('guia-de-ingreso/')}><Compass size={18}/> Guía para elegir e ingresar</a></article><article class="admission-card"><h2>2. Confirma condiciones</h2><p>Pide requisitos, documentos aceptados, fechas, horarios, modalidad y costo total vigentes para tu programa.</p><a href={url('convocatoria-de-becas/')}>Consultar convocatoria de becas</a></article><article class="admission-card"><h2>3. Prepara tu ingreso</h2><p>Admisiones debe confirmar la revisión de documentos y los pasos de inscripción y pago. Una consulta no equivale a una admisión ni a un pago confirmado.</p></article></div>
+ <h2 id="consulta-admisiones">Conversemos sobre tu siguiente paso.</h2><p>Puedes consultar sin tener una carrera decidida. Completa lo necesario, revisa el mensaje y envíalo por WhatsApp.</p>
+ <p class="admission-notice">Este formulario prepara tu mensaje; no registra una solicitud ni reserva una cita. Admisiones confirmará la recepción y las condiciones de tu programa.</p>
+ <form data-visit-form name="consulta_admisiones" method="post" hidden>
+  <label>¿Qué necesitas?<select name="intent">{Object.entries(admissionIntents).map(([key,label])=><option value={key}>{label}</option>)}</select></label>
+  <label>Programa de interés<select name="program" data-program-select required><option value="por-definir">Todavía estoy explorando</option></select></label>
+  <label>Nombre<input name="name" autocomplete="name" maxlength="100" required/></label>
+  <label>Correo (opcional)<input name="email" type="email" autocomplete="email" maxlength="150"/></label>
+  <fieldset data-visit-preferences hidden><legend>Tu preferencia de visita o sesión</legend><div class="admission-grid"><label>Fecha preferida (opcional)<input name="date" type="date" disabled/></label><label>Horario preferido (opcional)<input name="time" type="time" disabled/></label></div><p>La fecha y hora son preferencias. Admisiones debe confirmar disponibilidad; no constituyen una reserva.</p></fieldset>
+  <label>Preguntas o disponibilidad (opcional)<textarea name="message" maxlength="1000" rows="4" placeholder="Cuéntanos qué quieres confirmar sobre tu ingreso."></textarea></label>
+  <label>¿Cómo nos conociste? (opcional)<select name="source"><option value="">Selecciona</option><option>Preparatoria</option><option>Buscador</option><option>Redes sociales</option><option>Recomendación</option><option>Asistente de IA</option><option>Otro</option></select></label>
+  <label class="consent"><input type="checkbox" required/><span>Entiendo que el mensaje se compartirá con WhatsApp al abrirlo y con DASC cuando lo envíe. <a href={url('privacidad-web/')} target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
+  <button type="submit">Revisar mi consulta</button><p role="status" aria-live="polite"></p>
+  <div class="consultation-preview" data-consultation-preview hidden tabindex="-1"><h3>Tu consulta está lista para revisar.</h3><pre data-preview-text></pre><a data-open-prepared target="_blank" rel="noopener noreferrer" data-track="admissions_prepared_whatsapp">Abrir WhatsApp <ArrowRight size={18}/></a><p>Aún no se ha enviado el mensaje. Pulsa Enviar en WhatsApp para compartirlo con DASC. Puedes modificar los campos y volver a revisar la consulta.</p></div>
+ </form>
+ <p>También puedes llamar al <a href="tel:2226309002">222 630 9002</a> o escribir a <a href="mailto:informes@dasc.edu.mx">informes@dasc.edu.mx</a>.</p>
+ <noscript><p>Para preparar un mensaje con este formulario necesitas JavaScript. Puedes contactar a DASC con las alternativas anteriores.</p></noscript>
+</section>

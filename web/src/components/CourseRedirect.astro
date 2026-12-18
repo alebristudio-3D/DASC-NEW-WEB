@@ -1,0 +1,7 @@
+---
+import {url} from '../lib/urls';
+interface Props{slug:string;}
+const {slug}=Astro.props;
+const destination=url('educacion-continua.html');
+---
+<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="robots" content="noindex"/><link rel="canonical" href={new URL(destination+'#'+slug,Astro.site)}/><title>Educación Continua | DASC</title><script is:inline define:vars={{destination,slug}}>location.replace(destination+location.search+'#'+slug);</script></head><body><a href={destination+'#'+slug}>Consultar el curso en Educación Continua</a></body></html>
